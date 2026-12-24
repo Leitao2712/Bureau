@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Bureau</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta name="theme-color" content="#8f2243">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icono.svg"><link rel="icon" type="image/png" sizes="192x192" href="icono-192.png"><link rel="apple-touch-icon" href="icono-apple.png">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f7f3f4,#17171a);--ui:light-dark(#fff,#232327);--ink:light-dark(#241419,#f3eef0);--mut:light-dark(#6d5a60,#b0a4a8);--rule:light-dark(#e4d8dc,#3a393f);--hov:light-dark(#f8eaee,#2f2d33);--gr:light-dark(#8f2243,#e58ba6);--som:light-dark(0 1px 3px #5f0f281f,0 1px 3px #0006)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,Arial,sans-serif;overflow:hidden;overscroll-behavior:none}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#portada{height:100%;display:flex;flex-direction:column;overflow:auto}
+#barra{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex:none;height:60px;padding:0 max(16px,calc((100% - 1284px)/2));background:linear-gradient(#8f2243,#5f0f28);color:#fff}
+.logo svg{display:block;height:44px;width:auto}.nom{font-size:21px;margin:0 10px 0 4px}#barra :focus-visible,#tira :focus-visible{outline-color:#fff}
+#busca{flex:1 1 200px;max-width:460px;margin:0 auto;display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border-radius:8px;background:#ffffff24;border:1px solid #ffffff3d}#busca:focus-within{background:#fff;color:#3d0719}#busca input{flex:1;height:100%;border:0;background:none;outline:none}#busca input::placeholder{color:#fbe3ea;opacity:1}#busca:focus-within input::placeholder{color:#7a5662}
+.ib{width:44px;height:44px;border:0;border-radius:8px;background:none;color:#fff;display:grid;place-items:center;flex:none}.ib:hover{background:#ffffff2b}.ib svg.ic{width:23px;height:23px}.blanco{border:0;border-radius:7px;min-height:42px;padding:0 17px;background:#fff;color:#7d1737;font-weight:700;flex:none}.blanco:hover{background:#fbe3ea}
+main{width:min(100%,1320px);margin:0 auto;padding:26px 20px 10px;flex:1 0 auto}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}h1{font-size:30px;line-height:1.15;margin:0;letter-spacing:-.01em}#fecha{margin:3px 0 0;color:var(--mut)}
+.bt{min-height:44px;padding:0 17px;border:1px solid var(--rule);border-radius:8px;background:var(--ui);display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:none}.bt:hover{background:var(--hov)}.bt.si{background:#8f2243;border-color:#8f2243;color:#fff;font-weight:700}.bt.si:hover{background:#7d1737}.bt:disabled{opacity:.5}
+#progs{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:18px}
+.pr{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:26px 8px 20px;border:1px solid var(--rule);border-radius:16px;background:var(--ui);box-shadow:var(--som);transition:transform .12s,border-color .12s}.pr svg{width:clamp(76px,8.6vw,122px);height:auto;margin-bottom:12px}.pr b{font-size:20px;line-height:1.2}.pr small{font-size:15px;color:var(--mut)}
+.pr:hover{border-color:var(--gr);transform:translateY(-2px)}
+.dos{display:grid;grid-template-columns:5fr 6fr;gap:16px;align-items:start}.tar{background:var(--ui);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--som);padding:15px 18px 14px;min-height:150px}.tar h2{display:flex;align-items:center;gap:9px;font-size:17px;margin:0 0 9px}.tar h2 svg{color:var(--gr)}.tar p{margin:2px 0 6px;color:var(--mut)}
+.re{display:flex;align-items:center;gap:12px;width:calc(100% + 16px);margin:0 -8px;padding:7px 8px;min-height:50px;border:0;border-radius:8px;background:none;text-align:left}.re:hover{background:var(--hov)}.re svg{width:32px;height:32px;flex:none}.re span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.re em{font-style:normal;color:var(--mut);font-size:14px;margin-left:9px}.ho{min-height:44px}.ho i{width:11px;height:11px;border-radius:50%;flex:none}.ho i.cu{border-radius:3px;border:1.6px solid var(--mut)}.ho.hecho span{text-decoration:line-through;color:var(--mut)}.tar h3{font-size:14.5px;color:var(--mut);margin:12px 0 2px;font-weight:600}.re small{color:var(--mut);flex:none;font-size:14px}
+#pie{flex:none;display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;padding:14px 20px 18px;color:var(--mut);font-size:14.5px}#pie span{display:inline-flex;align-items:center;gap:7px}#pie svg.ic{width:16px;height:16px}
+#aviso{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;background:var(--ui);border:1px solid var(--gr);border-radius:12px;padding:12px 16px;margin-bottom:18px}#aviso>div{flex:1 1 280px}#aviso b{display:block}#aviso small{color:var(--mut);font-size:14.5px}progress{width:100%;height:9px;accent-color:#b03358;display:block;margin:7px 0 3px}
+#programa{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+#tira{display:flex;align-items:stretch;gap:2px;flex:none;height:40px;padding:0 8px;background:#5f0f28;color:#fff}#tira button{border:0;background:none;color:#f7dde5;display:inline-flex;align-items:center;gap:8px;padding:0 13px;font-size:14.5px;border-radius:0}#tira button:hover{background:#ffffff1f}#tira .logo{padding:0 12px 0 4px}#tira .logo svg{height:33px}#tira i{width:13px;height:13px;border-radius:50%;background:var(--c);flex:none}#tira [aria-current]{background:#ffffff26;color:#fff;font-weight:700}#tira [aria-current] i{box-shadow:0 0 0 2px #5f0f28,0 0 0 4px #fff}
+#programa.fuera{visibility:hidden;pointer-events:none;z-index:-1}#marcos{flex:1;position:relative}#marcos iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}#marcos iframe.fuera{visibility:hidden;pointer-events:none}
+#carga{position:absolute;inset:40px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg);color:var(--mut);text-align:center;padding:20px}#carga svg{width:92px;height:92px}#carga p{margin:0;max-width:440px}
+#velo{position:fixed;inset:0;z-index:50;background:#0007;display:flex;align-items:center;justify-content:center;padding:12px}#dlg{background:var(--ui);border-radius:12px;box-shadow:0 14px 50px #0008;padding:20px 22px;width:min(96vw,540px);max-height:92vh;overflow:auto}#dlg h2{margin:0 0 10px;font-size:20px}#dlg h3{font-size:16px;margin:18px 0 6px}#dlg p,#dlg ol{margin:0 0 10px}#dlg ol{padding-left:22px}#dlg li{margin:4px 0}#dlg .pies{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:18px}#dlg .mut{color:var(--mut);font-size:14.5px}#dlg a{color:var(--gr)}#dlg dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0;font-size:15px}#dlg dt{color:var(--mut)}#dlg dd{margin:0;text-align:right}.seg{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}.seg button{flex:1;min-height:44px;border:0;background:none}.seg button+button{border-left:1px solid var(--rule)}.seg [aria-pressed=true]{background:#8f2243;color:#fff;font-weight:700}
+#toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:60;background:#3d0719;color:#fff;border:1px solid #c2476a;border-radius:8px;padding:11px 17px;max-width:min(92vw,560px);box-shadow:0 6px 22px #0007}
+main.busca .dos section:first-child{display:none}main.busca .dos{grid-template-columns:1fr}
+@media(max-width:760px){#barra{height:auto;min-height:56px;flex-wrap:wrap;padding:6px 10px 9px}#busca{order:9;flex-basis:100%;max-width:none}.nom{margin-right:auto}main{padding:18px 12px 6px}.fila{margin-bottom:16px;flex-wrap:wrap}h1{font-size:25px}#progs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.pr{flex:0 0 calc((100% - 20px)/3);padding:15px 4px 12px;border-radius:13px}.pr svg{width:62px;margin-bottom:7px}.pr b{font-size:16.5px}.pr small{font-size:13.5px}.dos{grid-template-columns:1fr;gap:12px}
+#tira{padding:0 2px;height:46px;gap:0}#tira .logo{padding:0 5px}#tira .p{flex:1;flex-direction:column;justify-content:center;gap:4px;padding:0;font-size:11.5px;line-height:1}#tira i{width:11px;height:11px}#carga{inset:46px 0 0}}
+</style></head><body>
+<div id="portada">
+<header id="barra"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="9 7.500 46 49.500" aria-hidden="true"><defs><linearGradient id="lh-tg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c2476a"/><stop offset=".55" stop-color="#7d1737"/><stop offset="1" stop-color="#3d0719"/></linearGradient><linearGradient id="lh-sg" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#e6b0c0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><g transform="translate(5.400 -2.800) scale(.86)"><path d="M17 13H35.500a11.500 11.500 0 0 1 0 23H26V28h9.500a3.500 3.500 0 0 0 0-7H26Z" fill="#fff"/><path d="M17 51H37.500a11.500 11.500 0 0 0 0-23H26v8h11.500a3.500 3.500 0 0 1 0 7H26Z" fill="#fff"/><path d="M17 13l9 8V43l-9 8Z" fill="url(#lh-sg)"/></g><circle cx="13.6" cy="52.8" r="3.500" fill="#4da3ff"/><circle cx="22.8" cy="52.8" r="3.500" fill="#35d782"/><circle cx="32" cy="52.8" r="3.500" fill="#ff9f43"/><circle cx="41.2" cy="52.8" r="3.500" fill="#c08bff"/><circle cx="50.4" cy="52.8" r="3.500" fill="#ffd84d"/></svg></span><b class="nom">Bureau</b>
+<label id="busca"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="5.500"/><path d="M12.500 12.500L18 18"/></svg><input id="q" type="search" placeholder="Buscar en todo" aria-label="Buscar en todo" autocomplete="off" spellcheck="false"></label>
+<button id="bInst" class="blanco" hidden>Instalar</button><button id="bTema" class="ib" aria-label="Claro u oscuro" title="Claro u oscuro"></button><button id="bAj" class="ib" aria-label="Ajustes" title="Ajustes"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h7M15 5h2M3 10h2M10 10h7M3 15h7M15 15h2"/><circle cx="12.500" cy="5" r="2.200"/><circle cx="7.500" cy="10" r="2.200"/><circle cx="12.500" cy="15" r="2.200"/></svg></button></header>
+<main>
+<div class="fila"><div><h1 id="saludo"></h1><p id="fecha"></p></div><button id="bAbrir" class="bt"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 16V4h5l2 2h7v3M2 16l3-7h14l-3 7z"/></svg>Abrir un archivo</button></div>
+<div id="aviso" role="status" hidden></div>
+<nav id="progs" aria-label="Programas"></nav>
+<div class="dos"><section class="tar" aria-labelledby="tHoy"><h2 id="tHoy"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v13H3zM3 8h14M7 2v4M13 2v4"/></svg>Hoy</h2><div id="hoy"></div></section><section class="tar" aria-labelledby="tRec"><h2 id="tRec"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.500"/><path d="M10 5.500V10l3 2"/></svg><span>Recientes</span></h2><div id="rec"></div></section></div>
+</main>
+<footer id="pie"></footer>
+</div>
+<div id="programa" class="fuera" inert><nav id="tira" aria-label="Cambiar de programa"></nav><div id="marcos"></div><div id="carga" role="status" hidden></div></div>
+<div id="velo" hidden><div id="dlg" role="dialog" aria-modal="true"></div></div><div id="toast" role="status" hidden></div><input type="file" id="fAbrir" hidden>
+<script>// Utilidades, iconos, ventanas, preferencias y aviso entre ventanas de Bureau.
+'use strict';
+const VERSION = '0.2.0', $ = (s, d = document) => d.querySelector(s);
+const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), espera = ms => new Promise(q => setTimeout(q, ms));
+const nor = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const DIB = { buscar: '<circle cx="8.500" cy="8.500" r="5.500"/><path d="M12.500 12.500L18 18"/>', abrir: '<path d="M2 16V4h5l2 2h7v3M2 16l3-7h14l-3 7z"/>', ajustes: '<path d="M3 5h7M15 5h2M3 10h2M10 10h7M3 15h7M15 15h2"/><circle cx="12.500" cy="5" r="2.200"/><circle cx="7.500" cy="10" r="2.200"/><circle cx="12.500" cy="15" r="2.200"/>', cal: '<path d="M3 4h14v13H3zM3 8h14M7 2v4M13 2v4"/>', reloj: '<circle cx="10" cy="10" r="7.500"/><path d="M10 5.500V10l3 2"/>', luna: '<path d="M16.500 12A7 7 0 0 1 8 3.500 7 7 0 1 0 16.500 12z"/>', sol: '<circle cx="10" cy="10" r="3.600"/><path d="M10 1.500v2M10 16.500v2M1.500 10h2M16.500 10h2M4 4l1.400 1.400M14.600 14.600L16 16M4 16l1.400-1.400M14.600 5.400L16 4"/>', bien: '<path d="M3.500 10.500l4.500 4.500 9-10"/>', nube: '<path d="M10 3v10M6 9l4 4 4-4M3 17h14"/>', ojo: '<path d="M10 3l8 14H2zM10 8v4M10 14.500v.1"/>' };
+const ic = n => `<svg class="ic" viewBox="0 0 20 20" aria-hidden="true">${DIB[n]}</svg>`;
+const Pref = { m: {}, get(k, d = null) { try { const v = localStorage.getItem('bureau:' + k); return v === null ? this.m[k] ?? d : JSON.parse(v); } catch { return this.m[k] ?? d; } }, set(k, v) { this.m[k] = v; try { localStorage.setItem('bureau:' + k, JSON.stringify(v)); } catch {} } };
+let relojN = 0; const nota = t => { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(relojN); relojN = setTimeout(() => { e.hidden = true; }, 5000); };
+// Ventana con botones: devuelve el data-r del que se pulse, o '' al cancelar.
+let cierraV = null;
+function ventana(h, listo) {
+  cierraV?.(''); const v = $('#velo'), d = $('#dlg'), antes = document.activeElement; d.innerHTML = h; v.hidden = false;
+  return new Promise(ok => {
+    const fin = r => { v.hidden = true; d.innerHTML = ''; v.onclick = d.onclick = document.onkeydown = null; cierraV = null; antes?.focus?.(); ok(r); }; cierraV = fin;
+    d.onclick = e => { const b = e.target.closest('[data-r]'); if (b) fin(b.dataset.r); }; v.onclick = e => { if (e.target === v) fin(''); };
+    document.onkeydown = e => { if (e.key === 'Escape') { e.preventDefault(); fin(''); } else if (e.key === 'Tab') { const F = [...d.querySelectorAll('button:not(:disabled),a,input')], i = F.indexOf(document.activeElement); if (F.length && (e.shiftKey ? i <= 0 : i === F.length - 1)) { e.preventDefault(); F.at(e.shiftKey ? -1 : 0).focus(); } } };
+    listo?.(d, fin); (d.querySelector('.si') || d.querySelector('button'))?.focus();
+  });
+}
+const aviso = (t, x) => ventana(`<h2>${esc(t)}</h2>${x.split('\n').map(p => `<p>${esc(p)}</p>`).join('')}<div class="pies"><button class="bt si" data-r="">Entendido</button></div>`);
+// Las ventanas de Bureau abiertas a la vez se cuentan con cerrojos: valen aunque una esté dormida y no conteste.
+const Ventanas = (() => {
+  const yo = Math.random().toString(36).slice(2), canal = 'BroadcastChannel' in window ? new BroadcastChannel('bureau') : null, oyen = {};
+  if (navigator.locks) navigator.locks.request('bureau:ventana:' + yo, () => new Promise(() => {}));
+  if (canal) canal.onmessage = async e => { const { de, para, t, d } = e.data; if (para && para !== yo) return; const r = await oyen[t]?.(d, de); if (r !== undefined) canal.postMessage({ de: yo, para: de, t: 'resp:' + t, d: r }); };
+  const otras = async () => navigator.locks ? (await navigator.locks.query()).held.filter(l => l.name.startsWith('bureau:ventana:')).map(l => l.name.slice(15)).filter(x => x !== yo) : [];
+  // Pregunta a las demás; resuelve con {id: respuesta} de las que contesten a tiempo.
+  const pregunta = async (t, d, ms = 6000) => { const F = await otras(), R = {}; if (!F.length) return { faltan: [], R }; await new Promise(ok => { const c = new BroadcastChannel('bureau'), fin = () => { c.close(); ok(); }; c.onmessage = e => { if (e.data.para === yo && e.data.t === 'resp:' + t) { R[e.data.de] = e.data.d; if (F.every(x => x in R)) fin(); } }; canal.postMessage({ de: yo, t, d }); setTimeout(fin, ms); }); return { faltan: F.filter(x => !(x in R)), R }; };
+  return { oye: (t, f) => { oyen[t] = f; }, di: (t, d) => canal?.postMessage({ de: yo, t, d }), pregunta, otras };
+})();
+
+// Descarga completa, uso sin conexión, versiones nuevas e instalación como app.
+const Instala = (() => {
+  const BASE = new URL('./', location).href, ESTADO = 'bureau-estado', PRE = 'bureau-v-', puede = 'serviceWorker' in navigator && 'caches' in window && !!crypto.subtle;
+  let enUso = null, nueva = null, fase = '', hecho = 0, total = 1, error = '', invita = null, oyente = () => {};
+  const pon = f => { fase = f; oyente(); }, hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  const lee = async () => { if (!puede || !await caches.has(ESTADO)) return null; const r = await (await caches.open(ESTADO)).match(BASE + '_en-uso'); return r ? r.json() : null; };
+  const completa = async v => { if (!v || !await caches.has(PRE + v.version)) return false; const c = await caches.open(PRE + v.version), K = new Set((await c.keys()).map(q => q.url)); return v.archivos.every(a => K.has(BASE + a[0])); };
+  const apunta = async v => (await caches.open(ESTADO)).put(BASE + '_en-uso', new Response(JSON.stringify(v), { headers: { 'Content-Type': 'application/json' } }));
+  async function publicada() { const r = await fetch(BASE + 'version.json?red=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('red'); const v = await r.json(); if (!v.version || !Array.isArray(v.archivos)) throw new Error('red'); return v; }
+  async function baja(a, avanza) {
+    const r = await fetch(BASE + a[0] + '?red=' + a[2].slice(0, 12), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status === 404 ? 'mezcla' : 'red');
+    const T = [], l = r.body.getReader(); let n = 0; for (;;) { const { done, value } = await l.read(); if (done) break; T.push(value); n += value.length; avanza(Math.min(n, a[1])); }
+    const b = await new Blob(T).arrayBuffer(); if (b.byteLength !== a[1] || hex(await crypto.subtle.digest('SHA-256', b)) !== a[2]) throw new Error('mezcla'); return new Response(b, { headers: { 'Content-Type': r.headers.get('Content-Type') || 'application/octet-stream', 'X-Huella': a[2] } });
+  }
+  // Baja una versión entera a su propia caja. Cada archivo se comprueba con su huella; lo ya bajado no se repite.
+  async function descarga(v) {
+    total = v.archivos.reduce((s, a) => s + a[1], 0); hecho = 0; error = ''; pon('bajando');
+    const c = await caches.open(PRE + v.version), vieja = enUso && enUso.version !== v.version && await caches.has(PRE + enUso.version) ? await caches.open(PRE + enUso.version) : null; let antes = 0, t = 0;
+    for (const a of v.archivos) {
+      const ya = await c.match(BASE + a[0]);
+      if (ya?.headers.get('X-Huella') !== a[2]) {
+        const igual = enUso?.archivos.find(x => x[0] === a[0])?.[2] === a[2] && await vieja?.match(BASE + a[0]);
+        await c.put(BASE + a[0], igual || await baja(a, n => { hecho = antes + n; if (Date.now() - t > 120) { t = Date.now(); oyente(); } }));
+      }
+      antes += a[1]; hecho = antes; oyente();
+    }
+    if (!await completa(v)) throw new Error('red');
+  }
+  const explica = e => { console.warn('descarga', e); if (e.name === 'QuotaExceededError' || /quota/i.test(e.message)) return `No hay sitio en el aparato. Hacen falta unos ${Math.ceil(total * 1.2 / 1e6)} MB libres. Tus documentos no se han tocado.`; if (e.message === 'mezcla') return 'GitHub todavía está publicando esta versión. Espera unos minutos y vuelve a intentarlo.'; return 'Se ha cortado la conexión. Lo que ya se ha descargado no se pierde.'; };
+  async function primera() { try { const v = await publicada(); await navigator.storage?.persist?.().catch(() => {}); await descarga(v); await apunta(v); enUso = v; pon('listo'); if (v.version !== VERSION) { nueva = v; pon('reinicia'); } } catch (e) { error = explica(e); pon('fallo'); } }
+  // Mira si hay versión nueva. No descarga nada hasta que se pide.
+  async function busca(aMano) { if (!enUso || /bajando|poniendo/.test(fase)) return; try { const v = await publicada(); if (v.version !== enUso.version) { nueva = v; pon('nueva'); } else { nueva = null; pon('listo'); if (aMano) nota('Ya tienes la última versión.'); } } catch { if (aMano) nota('No se ha podido mirar. Comprueba la conexión.'); } }
+  async function actualiza() {
+    const v = nueva; if (!v) return;
+    try { if (enUso?.version !== v.version) await descarga(v); } catch (e) { error = explica(e); return pon('falloNueva'); }
+    pon('poniendo'); let m = await Programas.guardaTodo({ cerrar: 1 });
+    if (!m) { const { faltan, R } = await Ventanas.pregunta('prepara'); if (faltan.length) m = 'Hay otra ventana de Bureau que no contesta. Ciérrala y vuelve a pulsar Actualizar.'; else m = Object.values(R).find(Boolean) || ''; }
+    if (m) { error = m; return pon('falloNueva'); }
+    await apunta(v); Ventanas.di('reinicia'); location.reload();
+  }
+  // ¿Esta ventana es de la versión en uso? Si otra ventana actualizó, hay que reiniciar antes de cargar nada más.
+  const alDia = async () => { const v = await lee(); return !v || v.version === VERSION; };
+  async function limpia() { if (!enUso || enUso.version !== VERSION || (await Ventanas.otras()).length) return; for (const k of await caches.keys()) if (k.startsWith(PRE) && k !== PRE + enUso.version) await caches.delete(k); }
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); invita = e; oyente(); }); addEventListener('appinstalled', () => { invita = null; navigator.storage?.persist?.(); nota('Bureau está instalado. Ábrelo desde su icono.'); oyente(); });
+  const app = () => matchMedia('(display-mode:standalone)').matches || navigator.standalone === true;
+  const ap = () => { const u = navigator.userAgent, mac = /Mac/.test(u) && navigator.maxTouchPoints < 2; return { mac, safari: /Safari/.test(u) && !/Chrome|Chromium|CriOS|Edg/.test(u), tacto: navigator.maxTouchPoints > 0 }; };
+  function guia() { const { mac, safari } = ap(); return app() ? '<p>Ya está instalado en este aparato: lo has abierto desde su icono.</p>' : mac && safari ? '<p><b>En el Mac te conviene abrir esta página con Chrome</b> e instalarlo desde ahí. Safari y Chrome guardan los documentos por separado: lo que hagas en uno no aparece en el otro.</p><p class="mut">Si aun así lo quieres en Safari: menú Archivo › Añadir al Dock.</p>' : mac ? '<ol><li>Mira al final de la barra de direcciones: hay un icono de una pantalla con una flecha.</li><li>Púlsalo y elige <b>Instalar</b>.</li></ol><p class="mut">Si no lo ves: menú ⋮ › Enviar, guardar y compartir › Instalar página como aplicación.</p>' : '<ol><li>Pulsa el menú <b>⋮</b> de Chrome, arriba a la derecha.</li><li>Elige <b>Añadir a pantalla de inicio</b> o <b>Instalar aplicación</b>.</li><li>Pulsa <b>Instalar</b>.</li></ol><p class="mut">Después ábrelo siempre desde su icono.</p>'; }
+  async function instalar() { if (invita) { const i = invita; invita = null; await i.prompt(); const r = await i.userChoice; oyente(); if (r.outcome !== 'accepted') nota('Puedes instalarlo cuando quieras desde Ajustes.'); return; } await ventana(`<h2>Instalar Bureau</h2>${guia()}<div class="pies"><button class="bt si" data-r="">Entendido</button></div>`); }
+  async function inicia(f) {
+    oyente = f; if (!puede) return pon('no');
+    Ventanas.oye('prepara', () => Programas.guardaTodo({ cerrar: 1 })); Ventanas.oye('reinicia', async () => { if (!await Programas.guardaTodo({ cerrar: 1 })) location.reload(); }); 
+    try { await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }); } catch (e) { console.warn('sw', e); }
+    if (app()) navigator.storage?.persist?.().catch(() => {});
+    enUso = await lee(); if (!await completa(enUso)) return primera();
+    if (enUso.version !== VERSION) { nueva = enUso; return pon('reinicia'); }
+    pon('listo'); limpia(); busca(); setInterval(busca, 3 * 3600e3); addEventListener('online', () => busca());
+  }
+  return { inicia, primera, busca, actualiza, instalar, guia, alDia, app, ap, get fase() { return fase; }, get pct() { return Math.min(100, Math.floor(hecho / total * 100)); }, get megas() { return [hecho / 1e6, total / 1e6]; }, get error() { return error; }, get nueva() { return nueva; }, get enUso() { return enUso; }, get invita() { return !!invita; } };
+})();
+
+// Los cinco programas: cargarlos al pedirlos, saltar de uno a otro y guardar antes de cualquier cambio.
+const PROGS = [
+  { k: 'pliego', n: 'Pliego', d: 'Textos', c: '#4da3ff', ext: /\.(docx?|dotx|odt|ott|txt|html?)$/i, tema: 'pliego:aspecto', act: 'pliego:act' },
+  { k: 'celdas', n: 'Celdas', d: 'Cálculo', c: '#35d782', ext: /\.(xlsx?|xlsm|xltx|xltm|ods|ots|csv|tsv)$/i, tema: 'celdas:aspecto' },
+  { k: 'laminas', n: 'Láminas', d: 'Presentar', c: '#ff9f43', ext: /\.(pptx?|pptm|pot[xm]|pps[xm]?|odp|otp)$/i, tema: 'laminas:tema', act: 'laminas:act' },
+  { k: 'apuntes', n: 'Apuntes', d: 'Notas', c: '#c08bff', ext: /\.pdf$/i, tema: 'apuntes:aspecto', auto: 'auto', varias: 1 },
+  { k: 'diario', n: 'Diario', d: 'Agenda', c: '#ffd84d', ext: /\.(json|ics|vcf)$/i, tema: 'diario:tema', varias: 1 }]; // varias: ya sabe juntar lo que se escribe en dos ventanas
+const SVG = {"pliego": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><defs><linearGradient id=\"ipli-plg-t\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#3d9bff\"/><stop offset=\".55\" stop-color=\"#1763d1\"/><stop offset=\"1\" stop-color=\"#0a2f7a\"/><\/linearGradient><linearGradient id=\"ipli-plg-s\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop stop-color=\"#8dbbf3\"/><stop offset=\"1\" stop-color=\"#e9f3ff\"/><\/linearGradient><\/defs><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"url(#ipli-plg-t)\"/><g transform=\"translate(-5.200 -3.500) scale(1.100)\"><path d=\"M19 13H36.500a13.500 13.500 0 0 1 0 27H28V31h8a4.500 4.500 0 0 0 0-9H28Z\" fill=\"#fff\"/><path d=\"M19 13l9 9v29.500l-9-7Z\" fill=\"url(#ipli-plg-s)\"/><\/g><\/svg>", "celdas": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><defs><linearGradient id=\"icel-t\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#3ddc84\"/><stop offset=\".55\" stop-color=\"#129a55\"/><stop offset=\"1\" stop-color=\"#075231\"/><\/linearGradient><linearGradient id=\"icel-s\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop stop-color=\"#8fdcb4\"/><stop offset=\"1\" stop-color=\"#e6faef\"/><\/linearGradient><\/defs><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"url(#icel-t)\"/><g transform=\"translate(-1.300 0)\"><path d=\"M17 13H36a13.500 13.500 0 0 1 13.500 13.5h-9A4.500 4.500 0 0 0 36 22H26Z\" fill=\"#fff\"/><path d=\"M17 51H36a13.500 13.500 0 0 0 13.500 -13.5h-9A4.500 4.500 0 0 1 36 42H26Z\" fill=\"#fff\"/><path d=\"M17 13l9 9V42l-9 9Z\" fill=\"url(#icel-s)\"/><rect x=\"29.700\" y=\"28\" width=\"8\" height=\"8\" rx=\"1.800\" fill=\"#b5f0cf\"/><\/g><\/svg>", "laminas": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><defs><linearGradient id=\"ilam-t\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#ffb04d\"/><stop offset=\".55\" stop-color=\"#e8650f\"/><stop offset=\"1\" stop-color=\"#8a2f04\"/><\/linearGradient><linearGradient id=\"ilam-s\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop stop-color=\"#ffc48f\"/><stop offset=\"1\" stop-color=\"#fff1e3\"/><\/linearGradient><\/defs><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"url(#ilam-t)\"/><path d=\"M17 51l9-9H44.500a4.500 4.500 0 0 1 0 9Z\" fill=\"#fff\"/><path d=\"M17 13l9 9V42l-9 9Z\" fill=\"url(#ilam-s)\"/><path d=\"M33.500 18.500V32.500L45 25.500Z\" fill=\"#ffe0c2\" stroke=\"#ffe0c2\" stroke-width=\"3.600\" stroke-linejoin=\"round\"/><\/svg>", "apuntes": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><defs><linearGradient id=\"iapu-t\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#c084fc\"/><stop offset=\".55\" stop-color=\"#7e3bd0\"/><stop offset=\"1\" stop-color=\"#3f1580\"/><\/linearGradient><linearGradient id=\"iapu-s\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop stop-color=\"#cdb0f3\"/><stop offset=\"1\" stop-color=\"#f5edff\"/><\/linearGradient><\/defs><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"url(#iapu-t)\"/><path d=\"M27.500 11.500H36.500L48.500 44.500H39.500Z\" fill=\"#fff\"/><path d=\"M27.500 11.500L32 23.880L24.500 44.500H15.500Z\" fill=\"url(#iapu-s)\"/><path d=\"M17 52.500C25 49.300 36 48.800 47 50.800\" fill=\"none\" stroke=\"#dcc3fb\" stroke-width=\"4\" stroke-linecap=\"round\"/><\/svg>", "diario": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><defs><linearGradient id=\"idia-dt\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#fff7d1\"/><stop offset=\".55\" stop-color=\"#ffe58a\"/><stop offset=\"1\" stop-color=\"#f3c95a\"/><\/linearGradient><linearGradient id=\"idia-ds\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop stop-color=\"#b98a2a\"/><stop offset=\"1\" stop-color=\"#8a6212\"/><\/linearGradient><\/defs><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"url(#idia-dt)\"/><g transform=\"translate(-1.500 0)\"><path d=\"M17 13H31a19 19 0 0 1 0 38H17L26 42H31a10 10 0 0 0 0-20H26Z\" fill=\"#5c3f08\"/><path d=\"M17 13l9 9V42l-9 9Z\" fill=\"url(#idia-ds)\"/><\/g><path d=\"M28 13H35.500V35.500L31.750 32L28 35.500Z\" fill=\"#f08a24\"/><\/svg>", "logo": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"9 7.500 46 49.500\" aria-hidden=\"true\"><defs><linearGradient id=\"lg-tg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#c2476a\"/><stop offset=\".55\" stop-color=\"#7d1737\"/><stop offset=\"1\" stop-color=\"#3d0719\"/><\/linearGradient><linearGradient id=\"lg-sg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop stop-color=\"#e6b0c0\"/><stop offset=\"1\" stop-color=\"#fff\"/><\/linearGradient><\/defs><g transform=\"translate(5.400 -2.800) scale(.86)\"><path d=\"M17 13H35.500a11.500 11.500 0 0 1 0 23H26V28h9.500a3.500 3.500 0 0 0 0-7H26Z\" fill=\"#fff\"/><path d=\"M17 51H37.500a11.500 11.500 0 0 0 0-23H26v8h11.500a3.500 3.500 0 0 1 0 7H26Z\" fill=\"#fff\"/><path d=\"M17 13l9 8V43l-9 8Z\" fill=\"url(#lg-sg)\"/><\/g><circle cx=\"13.6\" cy=\"52.8\" r=\"3.500\" fill=\"#4da3ff\"/><circle cx=\"22.8\" cy=\"52.8\" r=\"3.500\" fill=\"#35d782\"/><circle cx=\"32\" cy=\"52.8\" r=\"3.500\" fill=\"#ff9f43\"/><circle cx=\"41.2\" cy=\"52.8\" r=\"3.500\" fill=\"#c08bff\"/><circle cx=\"50.4\" cy=\"52.8\" r=\"3.500\" fill=\"#ffd84d\"/><\/svg>"};
+const Programas = (() => {
+  const M = {}, pide = {}; let act = null; const de = k => PROGS.find(p => p.k === k);
+  const puente = k => M[k]?.f.contentWindow.BureauPuente;
+  // Guarda todo lo abierto. Devuelve '' si está a salvo, o el motivo.
+  async function guardaTodo(o) { for (const k in M) if (M[k].listo) { let m; try { m = await Promise.race([puente(k).guarda(o), espera(12000).then(() => `${de(k).n} tarda demasiado en guardar.`)]); } catch (e) { console.error(e); m = `${de(k).n} no ha podido guardar.`; } if (m) return m; } return ''; }
+  // Solo una ventana puede tener abierto cada programa: dos a la vez se pisarían los cambios.
+  const cerrojo = (k, o) => new Promise(ok => { if (!navigator.locks) return ok(() => {}); navigator.locks.request('bureau:prog:' + k, o, l => { if (!l) { ok(null); return; } return new Promise(suelta => ok(suelta)); }).catch(() => ok(null)); });
+  async function toma(k) {
+    if (de(k).varias) return () => {};
+    const s = await cerrojo(k, { ifAvailable: true }); if (s) return s;
+    const r = await ventana(`<h2>${de(k).n} está abierto en otra ventana</h2><p>Para que no se pisen los cambios, solo puede estar abierto en una. Si lo usas aquí, la otra guarda y lo cierra.</p><div class="pies"><button class="bt" data-r="">Cancelar</button><button class="bt si" data-r="si">Usarlo aquí</button></div>`); if (!r) return null;
+    const { R } = await Ventanas.pregunta('cede', k, 9000), m = Object.values(R).find(Boolean); if (m) { aviso('No se puede traer aquí', m); return null; }
+    const t = new AbortController(), q = setTimeout(() => t.abort(), 3000), s2 = await cerrojo(k, { signal: t.signal }); clearTimeout(q); if (!s2) aviso('La otra ventana no contesta', 'Ve a la otra ventana de Bureau, ciérrala y vuelve a intentarlo.'); return s2;
+  }
+  Ventanas.oye('cede', async k => { if (!M[k]) return ''; if (M[k].listo) { const m = await puente(k).guarda({ cerrar: 1 }).catch(() => 'No se ha podido guardar en la otra ventana.'); if (m) return m; } const eraEl = act === k; quita(k); if (eraEl) { portada(); nota(`${de(k).n} se ha pasado a la otra ventana.`); } return ''; });
+  function quita(k) { const m = M[k]; if (!m) return; delete M[k]; m.f.remove(); m.suelta(); }
+  const cargando = (k, h) => { const c = $('#carga'); c.hidden = !k; if (k) c.innerHTML = SVG[k] + (h || `<p>Abriendo ${de(k).n}…</p>`); };
+  async function carga(k) {
+    if (M[k]?.listo) return true; if (pide[k]) return pide[k];
+    return pide[k] = (async () => {
+      const suelta = await toma(k); if (!suelta) return false;
+      ponTema(de(k));
+      // Tras un cierre de golpe puede faltar la nota de cuál era el último documento, aunque el documento esté guardado: se abre el más reciente.
+      const a = de(k).act; if (a && localStorage.getItem(a) === null) { const u = (await Docs.lista()).filter(d => d.k === k).sort((x, y) => y.f - x.f)[0]; if (u) localStorage.setItem(a, JSON.stringify(u.id)); }
+      const f = document.createElement('iframe'); f.title = de(k).n; f.className = 'fuera'; f.allow = 'fullscreen; clipboard-read; clipboard-write; microphone; camera'; f.src = k + '.html'; M[k] = { f, suelta }; $('#marcos').append(f);
+      const fin = Date.now() + 45000; while (Date.now() < fin) { await espera(40); if (!M[k]) return false; let ok = false; try { ok = f.contentDocument?.readyState === 'complete' && puente(k)?.listo(); } catch {} if (ok) { M[k].listo = true; vigila(k); return true; } if (f.contentDocument?.readyState === 'complete' && f.contentWindow.location.href !== 'about:blank' && !puente(k)) { await espera(300); if (!puente(k)) break; } }
+      quita(k); return false;
+    })().finally(() => { delete pide[k]; });
+  }
+  const muestra = v => { $('#programa').classList.toggle('fuera', !v); $('#programa').inert = !v; $('#portada').hidden = v; };
+  // Al dejar un programa se guarda y se comprueba. El salto no espera; si algo falla, se avisa y se puede volver.
+  async function deja(k) {
+    if (!M[k]?.listo) return; const m = await puente(k).guarda().catch(e => { console.error(e); return 'No se ha podido guardar.'; });
+    try { const id = puente(k)?.actual(); if (id) Docs.usa(k, id); } catch {} if (!act) Portada.pinta();
+    if (m && await ventana(`<h2>Queda algo sin guardar en ${de(k).n}</h2><p>${esc(m)}</p><div class="pies"><button class="bt" data-r="">Seguir aquí</button><button class="bt si" data-r="si">Volver a ${de(k).n}</button></div>`)) abre(k);
+  }
+  async function abre(k, o = {}) {
+    const p = de(k); if (!p) return;
+    if (!M[k]?.listo && !await Instala.alDia()) { const m = await guardaTodo({ cerrar: 1 }); if (m) return aviso('Bureau se ha actualizado en otra ventana', m); history.replaceState(null, '', '#' + k); return location.reload(); }
+    const antes = act; act = k; pinta(); if (!M[k]?.listo) cargando(k); muestra(true); if (location.hash !== '#' + k) history.pushState({ d: 1 }, '', '#' + k); if (antes && antes !== k) deja(antes);
+    const ok = await carga(k); if (act !== k) return; if (!ok) { cargando(null); portada(); if ($('#velo').hidden) aviso(`No se ha podido abrir ${p.n}`, navigator.onLine ? 'Vuelve a intentarlo.' : 'No hay conexión y todavía no se ha descargado entero en este aparato.'); return; }
+    for (const x in M) { M[x].f.classList.toggle('fuera', x !== k); M[x].f.inert = x !== k; } cargando(null); document.title = p.n + ' - Bureau'; M[k].f.contentWindow.focus(); puente(k).enfoca();
+    let m = ''; try { if (o.id) m = await puente(k).abre(o.id); else if (o.f) m = await puente(k).abreArchivo(o.f, o.man); else if (o.ve) puente(k).ve(o.ve); } catch (e) { console.error(e); m = 'Vuelve a intentarlo.'; } if (m) aviso('No se ha podido abrir', m);
+  }
+  function portada(o = {}) { const k = act; act = null; for (const x in M) { M[x].f.classList.add('fuera'); M[x].f.inert = true; } muestra(false); document.title = 'Bureau'; if (!o.historia && location.hash) history.pushState(null, '', location.pathname); Portada.pinta(); if (k) deja(k); }
+  // Carga un programa por detrás, sin enseñarlo (Diario, para la tarjeta Hoy).
+  async function detras(k) { if (!M[k]?.listo && !await Instala.alDia()) return null; return await carga(k) ? puente(k) : null; }
+  function pinta() { $('#tira').innerHTML = `<button class="logo" data-k="" aria-label="Bureau, ir a la portada" title="Portada">${SVG.logo}</button>` + PROGS.map(p => `<button class="p" data-k="${p.k}" style="--c:${p.c}" title="${p.n}" ${p.k === act ? 'aria-current="page"' : ''}><i></i>${p.n}</button>`).join(''); }
+  // Claro u oscuro: el mismo en los seis. Si se cambia dentro de un programa, cambia en todos.
+  let poniendo = false; const ponTema = p => { try { localStorage.setItem(p.tema, JSON.stringify(Pref.get('tema', '') || p.auto || '')); } catch {} };
+  function tema(t) { poniendo = true; PROGS.forEach(ponTema); for (const k in M) if (M[k].listo) try { puente(k).tema(t); } catch (e) { console.error(e); } setTimeout(() => { poniendo = false; }, 60); }
+  function vigila(k) { const r = M[k].f.contentDocument.documentElement; new MutationObserver(() => { const t = r.dataset.theme || ''; if (!poniendo && t !== Pref.get('tema', '')) Portada.tema(t); }).observe(r, { attributes: true, attributeFilter: ['data-theme'] }); }
+  $('#tira').onclick = async e => { const b = e.target.closest('button'); if (!b) return; if (!b.dataset.k) return portada(); if (b.dataset.k !== act) abre(b.dataset.k); };
+  addEventListener('popstate', () => { const k = location.hash.slice(1); if (de(k)) { if (act !== k) abre(k); } else if (k === 'recibido') Recibe.mira(); else if (act) portada({ historia: 1 }); });
+  return { abre, portada, guardaTodo, tema, de, detras, listo: k => !!M[k]?.listo, get act() { return act; }, get M() { return M; } };
+})();
+
+// Los documentos de todos los programas, leídos de su almacén sin cargar los programas: lista, último uso y texto para buscar.
+const Docs = (() => {
+  // Si el almacén no existe todavía, no lo crea: crearlo vacío estropearía el programa.
+  const abreDB = n => new Promise(ok => { let r; try { r = indexedDB.open(n); } catch { return ok(null); } r.onupgradeneeded = () => r.transaction.abort(); r.onerror = r.onblocked = () => ok(null); r.onsuccess = () => { r.result.onversionchange = () => r.result.close(); ok(r.result); }; });
+  // Recorre un almacén de uno en uno, para no tener todos los documentos en memoria a la vez.
+  const recorre = (db, s, f) => new Promise(ok => { try { const q = db.transaction(s).objectStore(s).openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return ok(); f(c.value, c.key); c.continue(); }; q.onerror = () => ok(); } catch { ok(); } });
+  const uno = (db, s, k) => new Promise(ok => { try { const q = db.transaction(s).objectStore(s).get(k); q.onsuccess = () => ok(q.result); q.onerror = () => ok(null); } catch { ok(null); } });
+  const con = async (n, f) => { const db = await abreDB(n); if (!db) return []; try { return await f(db); } catch (e) { console.warn('docs', n, e); return []; } finally { db.close(); } };
+  const texto = h => h.replace(/<!--.*?-->|<(style|script)[\s\S]*?<\/\1>|data:[^"')]+/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const FI = {
+    pliego: () => con('pliego', async db => { const A = []; await recorre(db, 'docs', d => { if (!d.plantilla) A.push({ id: d.id, t: d.titulo, f: d.fecha, c: d.cfg?.dest?.t === 'mis' ? d.cfg.dest.c : '' }); }); return A; }),
+    celdas: () => con('celdas', async db => { const A = []; await recorre(db, 'f', d => { if (!d.plantilla) A.push({ id: d.id, t: d.titulo, f: d.fecha, c: d.carpeta }); }); return A; }),
+    laminas: () => con('laminas', async db => { const A = []; await recorre(db, 'f', d => { if (!d.plantilla) A.push({ id: d.id, t: d.titulo, f: d.fecha, c: d.carpeta }); }); return A; }),
+    // En Apuntes, cada página. Las de una sección con contraseña no salen, ni siquiera su nombre.
+    apuntes: () => con('apuntes', async db => { const F = new Map(); await recorre(db, 'm', f => F.set(f.id, f)); const vive = f => f && !f.fin && !(f.borr && f.borr >= (f.mod || 0)), A = []; for (const f of F.values()) { if (f.t !== 'p' || !f.mod) continue; let x = f, ok = true, c = ''; for (let i = 0; i < 30; i++) { if (!vive(x) || x.cif) { ok = false; break; } if (x.t === 'c') { c = x.n; break; } x = F.get(x.pa); } if (ok && !/^\u0192/.test(f.n || '')) A.push({ id: f.id, t: f.n || 'Página sin título', f: f.mod, c }); } return A; }) };
+  const usos = () => Pref.get('usos', {});
+  function usa(k, id) { const U = usos(); U[k + ':' + id] = Date.now(); Pref.set('usos', Object.fromEntries(Object.entries(U).sort((a, b) => b[1] - a[1]).slice(0, 80))); }
+  async function lista() { const U = usos(), A = await Promise.all(Object.keys(FI).map(async k => (await FI[k]()).map(d => ({ ...d, k, f: d.f || 0, u: Math.max(d.f || 0, U[k + ':' + d.id] || 0) })))); return A.flat().sort((a, b) => b.u - a.u); }
+  /* ---------- texto para buscar: se prepara la primera vez que se busca y solo se rehace lo que cambia ---------- */
+  const T = new Map();
+  async function textos(L, avisa) {
+    const F = L.filter(d => T.get(d.k + ':' + d.id)?.f !== d.f), DB = {}; let n = 0;
+    for (const d of F) {
+      const db = DB[d.k] ??= await abreDB(d.k); if (!db) continue; let t = '';
+      try {
+        if (d.k === 'pliego') t = texto((await uno(db, 'docs', d.id))?.html || ''); else if (d.k === 'apuntes') t = await uno(db, 't', d.id) || '';
+        else if (d.k === 'celdas') t = [...String(await uno(db, 'l', d.id) || '').matchAll(/"v":"((?:[^"\\]|\\.)*)"/g)].map(m => { try { return JSON.parse(`"${m[1]}"`); } catch { return ''; } }).join(' ');
+        else { const b = await uno(db, 'l', d.id); if (b) { const z = Zip.abre(b); for (const x of z.keys()) if (/^ppt\/(slides|notesSlides)\/[^/]+\.xml$/.test(x)) t += ' ' + [...(await z.lee(x)).matchAll(/<a:p>[\s\S]*?<\/a:p>/g)].map(m => [...m[0].matchAll(/<a:t>([^<]*)/g)].map(q => q[1]).join('')).join(' '); t = texto(t); } }
+      } catch (e) { console.warn('buscar', d.k, e); }
+      T.set(d.k + ':' + d.id, { f: d.f, t: nor(t) }); if (++n % 12 === 0) { avisa?.(); await espera(0); }
+    }
+    for (const k in DB) DB[k]?.close();
+  }
+  const dentro = d => T.get(d.k + ':' + d.id)?.t || '';
+  return { lista, usa, textos, dentro, hay: async n => { const db = await abreDB(n); db?.close(); return !!db; } };
+})();
+// Lector de ZIP pequeño: lo justo para saber qué lleva un archivo sin cargar nada más.
+const Zip = {
+  abre(b) {
+    const u = b instanceof Uint8Array ? b : new Uint8Array(b), v = new DataView(u.buffer, u.byteOffset, u.byteLength), M = new Map(), td = new TextDecoder(); let i = u.length - 22; while (i >= 0 && v.getUint32(i, true) !== 0x06054b50) i--; if (i < 0) throw new Error('zip');
+    let p = v.getUint32(i + 16, true); for (let n = v.getUint16(i + 10, true); n--;) { if (v.getUint32(p, true) !== 0x02014b50) throw new Error('zip'); const a = v.getUint16(p + 28, true), c = v.getUint16(p + 30, true), d = v.getUint16(p + 32, true); M.set(td.decode(u.subarray(p + 46, p + 46 + a)), { m: v.getUint16(p + 10, true), t: v.getUint32(p + 20, true), o: v.getUint32(p + 42, true) }); p += 46 + a + c + d; }
+    return { keys: () => M.keys(), has: k => M.has(k), async lee(k) { const e = M.get(k), s = e.o + 30 + v.getUint16(e.o + 26, true) + v.getUint16(e.o + 28, true), d = u.subarray(s, s + e.t); return td.decode(e.m ? await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer() : d); } };
+  }
+};
+// Decide qué programa abre un archivo, mirando dentro cuando el nombre no basta. Vale también para lo que llega compartido.
+const Recibe = (() => {
+  async function programa(f) {
+    const n = f.name;
+    if (/\.zip$/i.test(n)) { let z; try { z = Zip.abre(await f.arrayBuffer()); } catch { throw new Error('El archivo está dañado o no es un ZIP.'); } if (z.has('apuntes.json')) return 'apuntes'; if (z.has('copia.json')) { const p = nor(String(JSON.parse(await z.lee('copia.json')).programa || '')); if (Programas.de(p)) return p; } throw new Error('Este ZIP no es un cuaderno de Apuntes ni una copia de los cinco programas.'); }
+    if (/\.html?$/i.test(n)) { const t = await f.text(); if (/<script type="application\/json" id="datos">\s*\{/.test(t)) return 'diario'; if (/id="dentro">[^<\s]/.test(t)) return 'apuntes'; return 'pliego'; }
+    if (/\.csv$/i.test(n) && /(given name|first name|e-mail 1|phone 1|nombre.*tel[eé]fono)/i.test((await f.slice(0, 3000).text()).split('\n')[0])) return await ventana(`<h2>«${esc(n)}» parece una lista de contactos</h2><p>¿Dónde quieres abrirla?</p><div class="pies"><button class="bt" data-r="">Cancelar</button><button class="bt" data-r="celdas">En Celdas, como tabla</button><button class="bt si" data-r="diario">En Diario, como contactos</button></div>`);
+    const p = PROGS.find(x => x.ext.test(n)); if (p) return p.k; throw new Error('Bureau abre textos, hojas de cálculo, presentaciones, PDF, cuadernos, agendas, contactos (.vcf), calendarios (.ics) y sus copias.');
+  }
+  async function abre(f, man) { let k; try { k = await programa(f); } catch (e) { return aviso(`No se puede abrir «${f.name}»`, e.message); } if (k) return Programas.abre(k, { f, man }); }
+  // Lo compartido desde otra app lo deja sw.js en una caja; se recoge, se borra de ahí y se abre.
+  async function mira() { history.replaceState(null, '', location.pathname); if (!('caches' in window) || !await caches.has('bureau-recibido')) return; const c = await caches.open('bureau-recibido'), F = []; for (const q of await c.keys()) { const r = await c.match(q); F.push(new File([await r.arrayBuffer()], decodeURIComponent(r.headers.get('X-Nombre')), { type: r.headers.get('Content-Type') })); } await caches.delete('bureau-recibido'); if (!F.length) return; if (F.length > 1) nota(`Has compartido ${F.length} archivos. Se abre el primero.`); return abre(F[0]); }
+  return { abre, mira, programa };
+})();
+
+// La portada: saludo, programas, Hoy, Recientes, buscar, abrir un archivo, ajustes y avisos.
+const Portada = (() => {
+  const hace = f => { const m = Math.floor((Date.now() - f) / 6e4), d = new Date(f), h = new Date(), dias = Math.round((new Date(h.getFullYear(), h.getMonth(), h.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); return m < 1 ? 'ahora mismo' : m < 60 ? `hace ${m} min` : !dias ? 'hoy, ' + d.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' }) : dias === 1 ? 'ayer' : dias < 7 ? `hace ${dias} días` : d.toLocaleDateString('es', { day: 'numeric', month: 'long', ...(d.getFullYear() !== h.getFullYear() ? { year: 'numeric' } : {}) }); };
+  const oscuro = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; };
+  let turno = 0, listaA = [];
+  const fila = (d, x = '') => `<button class="re" data-k="${d.k}" data-id="${esc(d.id)}">${SVG[d.k]}<span>${esc(d.t)}${d.c ? `<em>${esc(d.c)}</em>` : ''}</span><small>${x || hace(d.u)}</small></button>`;
+  async function recientes() {
+    const n = ++turno, q = nor($('#q').value.trim()), w = q.split(/\s+/).filter(Boolean); $('#tRec span').textContent = q ? 'Resultados' : 'Recientes'; $('main').classList.toggle('busca', !!q);
+    listaA = await Docs.lista(); if (n !== turno) return;
+    if (!q) { $('#rec').innerHTML = listaA.slice(0, 8).map(d => fila(d)).join('') || '<p>Aquí aparecerán los últimos documentos que uses, de los cinco programas.</p>'; return; }
+    const pon = acaba => { if (n !== turno) return; const A = [], B = []; for (const d of listaA) { const t = nor(d.t + ' ' + (d.c || '')); if (w.every(x => t.includes(x))) A.push(d); else { const s = t + ' ' + Docs.dentro(d); if (w.every(x => s.includes(x))) B.push(d); } } $('#rec').innerHTML = A.slice(0, 30).map(d => fila(d)).join('') + B.slice(0, 30).map(d => fila(d, 'en el texto')).join('') + agenda + (acaba ? A.length || B.length || agenda ? '' : '<p>No se ha encontrado nada.</p>' : '<p>Buscando…</p>'); };
+    let agenda = ''; pon(); if (q.length > 1) { const D = Programas.listo('diario') ? Programas.M.diario.f.contentWindow.BureauPuente : null; try { agenda = D ? D.busca(q).map(x => `<button class="re" data-k="diario" data-q="1">${SVG.diario}<span>${esc(x.t)}</span><small>${esc(x.s)}</small></button>`).join('') : ''; } catch (e) { console.warn(e); } await espera(180); if (n !== turno) return; await Docs.textos(listaA, () => pon()); } pon(true);
+  }
+  // Hoy: lo dice Diario, cargado por detrás cuando la portada ya se ve. Si Diario no se ha usado nunca, no se carga.
+  let mirando = false;
+  async function hoy() {
+    if (mirando) return; mirando = true;
+    try {
+      if (!Programas.listo('diario') && !await Docs.hay('diario')) { $('#hoy').innerHTML = '<p>Aquí aparecerán las citas, tareas y cumpleaños que apuntes en Diario.</p>'; return; }
+      const D = await Programas.detras('diario'); if (!D) return; const h = D.hoy(), cu = d => new Date(d + 'T12:00').toLocaleDateString('es', { weekday: 'short', day: 'numeric', month: 'short' }).replace('.', '');
+      const f = (o, x) => `<button class="re ho${o.hecho ? ' hecho' : ''}" data-d="${esc(o.d)}"><i style="background:${esc(o.c)}"></i><span>${esc(o.t)}</span><small>${esc(x)}</small></button>`;
+      if (h.cerrado) { $('#hoy').innerHTML = '<p>Diario está cerrado con contraseña.</p>'; return; }
+      $('#hoy').innerHTML = (h.hoy.map(o => f({ ...o, d: Portada.dia() }, o.h ? o.h + (o.hf ? '–' + o.hf : '') : '')).join('') || '<p>No tienes nada apuntado para hoy.</p>') + (h.tareas.length ? `<h3>Tareas pendientes</h3>${h.tareas.map(t => `<button class="re ho" data-t="1"><i class="cu"></i><span>${esc(t)}</span></button>`).join('')}${h.mas ? `<p>y ${h.mas} más</p>` : ''}` : '') + (h.luego.length ? `<h3>Próximamente</h3>${h.luego.map(o => f(o, cu(o.d))).join('')}` : '');
+    } catch (e) { console.error('hoy', e); $('#hoy').innerHTML = '<p>No se ha podido leer Diario. Ábrelo para verlo.</p>'; } finally { mirando = false; }
+  }
+  let rh = 0; function pinta() {
+    const h = new Date(), x = h.getHours(); $('#saludo').textContent = x >= 6 && x < 13 ? 'Buenos días' : x >= 13 && x < 21 ? 'Buenas tardes' : 'Buenas noches'; const f = h.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); $('#fecha').textContent = f[0].toUpperCase() + f.slice(1);
+    $('#bTema').innerHTML = ic(oscuro() ? 'sol' : 'luna'); recientes(); clearTimeout(rh); rh = setTimeout(hoy, 60);
+  }
+  function estado() {
+    const I = Instala, a = $('#aviso'), b = (t, s, bot = '', p = '') => { a.hidden = false; a.innerHTML = `<div><b>${t}</b>${p}<small>${s}</small></div>${bot}`; }, bt = (k, t, si = 1) => `<button class="bt ${si ? 'si' : ''}" data-a="${k}">${t}</button>`, barra = `<progress max="100" value="${I.pct}"></progress>`, mb = () => I.megas.map(n => n.toLocaleString('es', { maximumFractionDigits: 1, minimumFractionDigits: 1 }));
+    if (I.fase === 'bajando') { const [x, y] = mb(); if (a.dataset.f === 'bajando') { a.querySelector('progress').value = I.pct; a.querySelector('small').textContent = `${x} de ${y} MB. Puedes seguir usando Bureau.`; } else b(I.enUso ? 'Descargando la versión nueva…' : 'Preparando Bureau para usarlo sin conexión…', `${x} de ${y} MB. Puedes seguir usando Bureau.`, '', barra); }
+    else if (I.fase === 'fallo') b('Bureau no se ha descargado entero', esc(I.error), bt('primera', 'Reintentar'));
+    else if (I.fase === 'nueva' && !Portada.luego) b(`Hay una versión nueva de Bureau: ${esc(I.nueva.version)}`, 'Se descarga aparte. Antes de cambiar se guarda lo que tengas abierto, y tus documentos no se tocan.', bt('luego', 'Más tarde', 0) + bt('actualiza', 'Actualizar'));
+    else if (I.fase === 'falloNueva') b('No se ha actualizado', esc(I.error), bt('luego', 'Más tarde', 0) + bt('actualiza', 'Reintentar'));
+    else if (I.fase === 'reinicia') b('Bureau se ha actualizado', 'Reinícialo para terminar. Antes se guarda lo que tengas abierto.', bt('actualiza', 'Reiniciar'));
+    else if (I.fase === 'poniendo') b('Poniendo la versión nueva…', 'Guardando lo que tienes abierto.');
+    else if (I.fase === 'no') b('Este navegador no permite usar Bureau sin conexión', 'Ábrelo con Chrome, en una ventana normal.');
+    else if (I.ap().mac && I.ap().safari && !Pref.get('safari')) b('Estás en Safari', 'Safari y Chrome guardan los documentos por separado: lo que hagas aquí no aparecerá en Chrome. En el Mac, usa siempre el mismo.', bt('safari', 'Entendido'));
+    else a.hidden = true;
+    a.dataset.f = I.fase; $('#bInst').hidden = I.app() || !/listo|nueva/.test(I.fase);
+    $('#pie').innerHTML = (I.enUso ? `<span>${ic('bien')}Listo para usar sin conexión</span>` : `<span>${ic('nube')}Todavía necesita conexión</span>`) + `<span>Versión ${VERSION}, de prueba</span>`;
+  }
+  const abreTema = t => { Pref.set('tema', t); const r = document.documentElement; if (t) r.dataset.theme = t; else delete r.dataset.theme; Pref.set('tema', t); Programas.tema(t); $('#bTema').innerHTML = ic(oscuro() ? 'sol' : 'luna'); };
+  const conArchivo = (f, man) => Recibe.abre(f, man);
+  async function abrir() { if (window.showOpenFilePicker) { try { const [h] = await showOpenFilePicker(); return conArchivo(await h.getFile(), h); } catch (e) { if (e.name === 'AbortError') return; } } $('#fAbrir').click(); }
+  async function ajustes() {
+    const I = Instala, per = await navigator.storage?.persisted?.().catch(() => null), es = await navigator.storage?.estimate?.().catch(() => null), t = Pref.get('tema', ''), mb = n => n > 1e9 ? (n / 1e9).toLocaleString('es', { maximumFractionDigits: 0 }) + ' GB' : (n / 1e6).toLocaleString('es', { maximumFractionDigits: 1 }) + ' MB', { mac, safari } = I.ap();
+    const r = await ventana(`<h2>Ajustes</h2><h3>Aspecto</h3><div class="seg">${[['', 'Como el aparato'], ['light', 'Claro'], ['dark', 'Oscuro']].map(([k, n]) => `<button data-t="${k}" aria-pressed="${k === t}">${n}</button>`).join('')}</div><h3>Este aparato</h3><dl><dt>Versión de Bureau</dt><dd>${VERSION}</dd><dt>Programas</dt><dd>Pliego 2.0, Celdas 1.3, Láminas 1.1, Apuntes 0.5.1, Diario 1.0</dd><dt>Sin conexión</dt><dd>${I.enUso ? 'Listo' : 'Todavía no'}</dd><dt>Instalado como app</dt><dd>${I.app() ? 'Sí, abierto desde su icono' : 'No, abierto en el navegador'}</dd><dt>Almacenamiento permanente</dt><dd>${per === true ? 'Sí, concedido' : per === false ? 'No concedido' : 'El navegador no lo dice'}</dd>${es ? `<dt>Espacio usado</dt><dd>${mb(es.usage)} de ${mb(es.quota)}</dd>` : ''}<dt>Navegador</dt><dd>${safari ? 'Safari' : esc(/(Edg|Chrome|Firefox)\/\d+/.exec(navigator.userAgent)?.[0].replace('/', ' ').replace('Edg', 'Edge') || 'Otro')}${mac ? ', en Mac' : ''}</dd><dt>Pantalla</dt><dd>${innerWidth} × ${innerHeight}, ×${devicePixelRatio}</dd></dl><p class="mut" style="margin-top:10px">${per === false ? 'Sin almacenamiento permanente, el navegador podría borrar los datos si el aparato se queda sin espacio. Suele concederse al instalar Bureau. ' : ''}Tus documentos están solo en este aparato y en este navegador.</p><div class="pies"><a href="licencias.html" target="_blank" rel="noopener" style="margin-right:auto;align-self:center">Licencias</a>${I.app() ? '' : '<button class="bt" data-r="inst">Instalar</button>'}<button class="bt" data-r="busca" ${I.enUso ? '' : 'disabled'}>Buscar actualización</button><button class="bt si" data-r="">Cerrar</button></div>`, d => { d.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { abreTema(b.dataset.t); d.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-pressed', x === b)); } }); });
+    if (r === 'inst') I.instalar(); if (r === 'busca') { Portada.luego = false; I.busca(true); }
+  }
+  function inicia() {
+    $('#progs').innerHTML = PROGS.map(p => `<button class="pr" data-k="${p.k}">${SVG[p.k]}<b>${p.n}</b><small>${p.d}</small></button>`).join('');
+$('#hoy').onclick = e => { const b = e.target.closest('button'); if (b) Programas.abre('diario', { ve: b.dataset.t ? { tareas: 1 } : { d: b.dataset.d } }); };
+    $('#progs').onclick = e => { const b = e.target.closest('[data-k]'); if (b) Programas.abre(b.dataset.k); }; $('#rec').onclick = e => { const b = e.target.closest('button'); if (b) Programas.abre(b.dataset.k, b.dataset.q ? { ve: { q: $('#q').value.trim() } } : { id: b.dataset.id }); };
+    let rq = 0; $('#q').oninput = () => { clearTimeout(rq); rq = setTimeout(recientes, 90); }; $('#q').onkeydown = e => { if (e.key === 'Escape') { e.target.value = ''; recientes(); } if (e.key === 'Enter' && e.target.value.trim()) $('#rec button')?.click(); };
+    $('#bAbrir').onclick = abrir; $('#fAbrir').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) conArchivo(f); }; $('#bAj').onclick = ajustes; $('#bTema').onclick = () => abreTema(oscuro() ? 'light' : 'dark'); $('#bInst').onclick = () => Instala.instalar();
+    $('#aviso').onclick = e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'luego') { Portada.luego = true; $('#aviso').hidden = true; } else if (a === 'safari') { Pref.set('safari', 1); estado(); } else if (a) Instala[a](); };
+    addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', async e => { e.preventDefault(); const i = e.dataTransfer.items?.[0], f = e.dataTransfer.files[0], h = i?.getAsFileSystemHandle?.(); if (f) conArchivo(f, await h?.catch?.(() => null) || undefined); });
+    matchMedia('(prefers-color-scheme:dark)').addEventListener('change', pinta); document.addEventListener('visibilitychange', () => { if (!document.hidden && !Programas.act) pinta(); }); pinta();
+  }
+  return { inicia, pinta, estado, tema: abreTema, luego: false, dia: () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; } };
+})();
+{ const t = Pref.get('tema', ''); if (t) document.documentElement.dataset.theme = t; }
+Portada.inicia(); Instala.inicia(Portada.estado);
+{ const k = location.hash.slice(1); if (Programas.de(k)) { history.replaceState(null, '', location.pathname); Programas.abre(k); } else if (k === 'recibido') Recibe.mira(); }
+// Archivos abiertos desde el Finder y atajos del icono, cuando Bureau ya está abierto
+try { window.launchQueue?.setConsumer(async p => { const h = p.files?.[0]; if (h) return Recibe.abre(await h.getFile(), h); const k = p.targetURL && new URL(p.targetURL).hash.slice(1); if (Programas.de(k) && Programas.act !== k) Programas.abre(k); }); } catch (e) { console.warn(e); }
+</script>
+</body></html>
