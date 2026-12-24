@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Bureau</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta name="theme-color" content="#8f2243">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icono.svg"><link rel="icon" type="image/png" sizes="192x192" href="icono-192.png"><link rel="apple-touch-icon" href="icono-apple.png">
+<style>/*CSS*/</style></head><body>
+<div id="portada">
+<header id="barra"><span class="logo"><!--LOGO--></span><b class="nom">Bureau</b>
+<label id="busca"><!--IC:buscar--><input id="q" type="search" placeholder="Buscar en todo" aria-label="Buscar en todo" autocomplete="off" spellcheck="false"></label>
+<button id="bInst" class="blanco" hidden>Instalar</button><button id="bTema" class="ib" aria-label="Claro u oscuro" title="Claro u oscuro"></button><button id="bAj" class="ib" aria-label="Ajustes" title="Ajustes"><!--IC:ajustes--></button></header>
+<main>
+<div class="fila"><div><h1 id="saludo"></h1><p id="fecha"></p></div><button id="bAbrir" class="bt"><!--IC:abrir-->Abrir un archivo</button></div>
+<div id="aviso" role="status" hidden></div>
+<nav id="progs" aria-label="Programas"></nav>
+<div class="dos"><section class="tar" aria-labelledby="tHoy"><h2 id="tHoy"><!--IC:cal-->Hoy</h2><div id="hoy"></div></section><section class="tar" aria-labelledby="tRec"><h2 id="tRec"><!--IC:reloj--><span>Recientes</span></h2><div id="rec"></div></section></div>
+</main>
+<footer id="pie"></footer>
+</div>
+<div id="programa" class="fuera" inert><nav id="tira" aria-label="Cambiar de programa"></nav><div id="marcos"></div><div id="carga" role="status" hidden></div></div>
+<div id="velo" hidden><div id="dlg" role="dialog" aria-modal="true"></div></div><div id="toast" role="status" hidden></div><input type="file" id="fAbrir" hidden>
+<script>/*JS*/</script>
+</body></html>
