@@ -1,5 +1,0 @@
-Pliego 2.0, código completo.
-
-Pliego incluye TinyMCE 7.9.1 (GPL 2 o posterior), así que el conjunto se ofrece con la licencia GNU GPL, versión 2 o posterior.
-Para montarlo: python3 herramientas/montar.py (sale Pliego.html).
-En lib/tinymce-sin-comprimir está el código legible de TinyMCE.
