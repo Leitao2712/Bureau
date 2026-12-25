@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <script>if(self===top&&/^http/.test(location.protocol))location.replace("./#diario")</script>
-<script>// Cifra lo que se guarda en el aparato, por debajo de los programas: ellos guardan y leen como siempre.
+<script>// Cifra lo que se guarda en el dispositivo, por debajo de los programas: ellos guardan y leen como siempre.
 // Va en la portada y en cada programa. Fuera de Bureau (un .html guardado y abierto suelto) no hace nada.
 globalThis.Sello = (() => {
   'use strict';
@@ -15,11 +15,11 @@ globalThis.Sello = (() => {
 @noble/hashes/esm/utils.js:
   (*! noble-hashes - MIT License (c) 2022 Paul Miller (paulmillr.com) *)
 */
-; return globalThis.Noble; })({ crypto: self.crypto }), te = new TextEncoder(), td = new TextDecoder(), MARCA = '\u0183s:', NOM = /^(pliego|celdas|laminas|apuntes|diario):/, CLARO = new Set(['pliego:aspecto', 'celdas:aspecto', 'laminas:tema', 'apuntes:aspecto', 'diario:tema']);
+; return globalThis.Noble; })({ crypto: self.crypto }), te = new TextEncoder(), td = new TextDecoder(), MARCA = '\u0183s:', NOM = /^(pliego|celdas|laminas|apuntes|diario|folio):/, CLARO = new Set(['pliego:aspecto', 'celdas:aspecto', 'laminas:tema', 'apuntes:aspecto', 'diario:tema', 'folio:aspecto']);
   let K = null, pon = false; // K: clave abierta; pon: si lo nuevo se guarda cifrado
   /* ---------- cualquier valor ↔ bytes, sin perder nada ---------- */
   const NOPE = {};
-  function aBytes(v) { // null si lleva algo que no se puede pasar a bytes (el permiso sobre un archivo del aparato)
+  function aBytes(v) { // null si lleva algo que no se puede pasar a bytes (el permiso sobre un archivo del dispositivo)
     const B = [], f = x => {
       if (x === undefined) return { $: 'u' }; if (x === null || typeof x === 'string' || typeof x === 'boolean') return x; if (typeof x === 'number') return Number.isFinite(x) && !Object.is(x, -0) ? x : { $: 'n', v: Object.is(x, -0) ? '-0' : String(x) };
       if (Array.isArray(x)) return Array.from(x, f); const t = Object.prototype.toString.call(x).slice(8, -1);
@@ -2259,7 +2259,7 @@ function fmtDate(s,short){
 }
 const fechaLarga=(s,o={weekday:'long',day:'numeric',month:'long',year:'numeric'})=>parseISO(s).toLocaleDateString('es-ES',o);
 function money(v){try{return new Intl.NumberFormat('es-ES',{style:'currency',currency:S.settings.currency||'EUR',maximumFractionDigits:2}).format(num(v))}catch(e){return num(v).toFixed(2)+' '+(S.settings.currency||'')}}
-// Preferencias de este aparato (tema y poco más). Si el navegador no deja guardar, duran lo que dure la página.
+// Preferencias de este dispositivo (tema y poco más). Si el navegador no deja guardar, duran lo que dure la página.
 const Pref={m:{},get(k){try{const v=localStorage.getItem('diario:'+k);return v===null?this.m[k]??null:JSON.parse(v)}catch{return this.m[k]??null}},set(k,v){this.m[k]=v;try{localStorage.setItem('diario:'+k,JSON.stringify(v))}catch{}}};
 /* ===== cifrado.js ===== */
 // Contraseña y cifrado: AES-256-GCM con clave derivada por PBKDF2 (600.000 vueltas).
@@ -2307,7 +2307,7 @@ function newWeek(mon){return{id:'w'+iso(mon),from:iso(mon),to:iso(addDays(mon,6)
 function finTpl(){return{income:[],budget:{},exp:[],manualReal:'',manualSave:''}}
 function newContact(o={}){return{id:uid(),nombre:'',apellidos:'',apodo:'',fav:false,tels:[],mails:[],dir:{calle:'',cp:'',loc:'',prov:'',pais:''},web:'',empresa:'',cargo:'',cumple:{d:'',m:'',a:''},fechas:[],notas:'',gr:[],servicio:'',rel:'',...o}}
 function defaults(period){const m=MONTHS,q=PERIODS;try{return _defaults(period)}finally{MONTHS=m;PERIODS=q}}
-// Los identificadores de partida son fijos: así dos aparatos recién estrenados no duplican nada al juntarse.
+// Los identificadores de partida son fijos: así dos dispositivos recién estrenados no duplican nada al juntarse.
 function _defaults(period){
   period=validPeriod(period)?period:(S&&validPeriod(S.period)?S.period:DEFAULT_PERIOD);buildMonths(period);
   const sec={};SECTIONS.forEach(s=>sec[s.k]=true);
@@ -2333,7 +2333,7 @@ function _defaults(period){
     contactos:{list:[],groups:GRUPOS.map(([id,name,color])=>({id,name,color})),noDup:[]},fotos:{}
   };
 }
-/* Partes en que se guarda la agenda. «ui» es de cada aparato y no se comparte. */
+/* Partes en que se guarda la agenda. «ui» es de cada dispositivo y no se comparte. */
 const PARTES=['version','period','meta','settings','categories','quickNotes','cal','weeks','projects','inbox','review','goals','fin','notes','menus','casa','salud','familia','act','viajes','fechas','contactos','fotos'];
 
 /* Mezcla defensiva: respeta la forma de los valores de partida y no tira nada desconocido */
@@ -2348,7 +2348,7 @@ function merge(def,src){
   if(typeof def==='boolean')return!!src;
   return src;
 }
-/* Toda fila lleva identificador: hace falta para juntar cambios de dos aparatos */
+/* Toda fila lleva identificador: hace falta para juntar cambios de dos dispositivos */
 function ponIds(o,k){if(k==='strokes'||o===null||typeof o!=='object')return;
   if(Array.isArray(o)){for(const x of o){if(isObj(x)&&!x.id)x.id=uid();ponIds(x)}}else for(const q in o)if(q!=='fotos')ponIds(o[q],q)}
 /* Los contactos repartidos por Casa y Familia pasan al apartado de Contactos */
@@ -2387,8 +2387,8 @@ function normalize(s){
 /* Abre datos de cualquier versión, también las copias de la agenda antigua */
 const desdeDatos=d=>normalize(merge(defaults(validPeriod(d.period)?d.period:DEFAULT_PERIOD),d));
 
-/* Junta los cambios de dos aparatos a partir de la última versión común.
-   Si los dos tocaron exactamente lo mismo gana lo de este aparato; lo añadido en cualquiera de los dos se conserva. */
+/* Junta los cambios de dos dispositivos a partir de la última versión común.
+   Si los dos tocaron exactamente lo mismo gana lo de este dispositivo; lo añadido en cualquiera de los dos se conserva. */
 function junta(base,mio,otro){
   const J=JSON.stringify,a=J(base),b=J(mio),c=J(otro);if(b===c||a===c)return mio;if(a===b)return otro;
   if(Array.isArray(mio)&&Array.isArray(otro)){
@@ -2401,7 +2401,7 @@ function junta(base,mio,otro){
     for(const k of new Set([...Object.keys(otro),...Object.keys(mio)])){const m=k in mio,o=k in otro,en=k in B;
       if(m&&o)out[k]=junta(B[k],mio[k],otro[k]);else if(m){if(!en||J(B[k])!==J(mio[k]))out[k]=mio[k]}else if(!en||J(B[k])!==J(otro[k]))out[k]=otro[k]}return out}
   // Dos textos largos cambiados a la vez: se conservan los dos
-  if(typeof mio==='string'&&typeof otro==='string'&&typeof base==='string'&&(mio.length>60||otro.length>60)){if(mio.startsWith(otro))return mio;if(otro.startsWith(mio))return otro;return mio+'\n\n[Escrito en otro aparato]\n'+otro}
+  if(typeof mio==='string'&&typeof otro==='string'&&typeof base==='string'&&(mio.length>60||otro.length>60)){if(mio.startsWith(otro))return mio;if(otro.startsWith(mio))return otro;return mio+'\n\n[Escrito en otro dispositivo]\n'+otro}
   return mio;
 }
 /* ===== almacen.js ===== */
@@ -2450,7 +2450,7 @@ const Alm=(()=>{
   function usa(s,o={}){S=s;bl=o.bl||{};txt={};for(const p of PARTES)if(!(p in bl))pers[p]=txt[p]=J(S[p])}
   function cierraPartes(){fija();if(!Cif.conf||!Cif.dek)return;const d=defaults(S.period);for(const p of PARTES)if(Cif.protege(p)){bl[p]=Cif.cierra(p,txt[p]);S[p]=d[p];delete txt[p]}atras.length=adelante.length=0;diario={};try{localStorage.removeItem('diario:ult')}catch{}Cif.olvida()}
   function abrePartes(d){const n={};for(const p in bl)n[p]=JSON.parse(Cif.abre(p,bl[p],d));Cif.usa(Cif.conf,d);Object.assign(S,n);bl={};S=normalize(S);for(const p of PARTES)txt[p]=J(S[p])}
-  // Llega una versión de otra pestaña o de otro aparato. Devuelve true si lo de aquí tiene algo que allí falta.
+  // Llega una versión de otra pestaña o de otro dispositivo. Devuelve true si lo de aquí tiene algo que allí falta.
   function recibe(p,o,baseT){
     if(o.t===undefined&&(!Cif.dek||o.k!==Cif.conf?.id)){delete txt[p];bl[p]=o;S[p]=defaults(S.period)[p];return false}
     if(o.t!==undefined&&Cif.conf&&!Cif.dek&&Cif.protege(p))return false;
@@ -2582,7 +2582,7 @@ const Nube=window.Nube=(()=>{
     const o=await lee(id,d);if(o.t===undefined&&!Cif.dek&&cola.has(id))return 'espera';
     if(o.t===undefined&&Cif.dek&&o.k!==Cif.conf?.id)return 'espera';
     if(o.t!==undefined&&Cif.conf&&!Cif.dek&&Cif.protege(id))return 'espera';
-    Alm.fija();// Si el otro aparato escribió sin haber visto lo último de este, se junta a partir de lo que tenían los dos
+    Alm.fija();// Si el otro dispositivo escribió sin haber visto lo último de este, se junta a partir de lo que tenían los dos
     const b=base[id],prev=b?.prev&&d.p===b.prev.r&&d.p!==b.r?{p:id,...b.prev}:b,falta=Alm.recibe(id,o,claro(prev));apuntaBase(id,d.r,o);if(falta)cola.add(id);else cola.delete(id);return 'bien'}
   async function llega(docs){docs=docs.filter(d=>d.id!=='_turno');if(!lista&&!docs.length){lista=true;const vacio=JSON.stringify(defaults());for(const p of PARTES)if(p in Alm.bl||JSON.stringify(S[p])!==JSON.stringify(JSON.parse(vacio)[p])&&p!=='meta')cola.add(p);if(Cif.conf)cola.add('_cifra');return empuja()}
     const q=Object.fromEntries(docs.map(d=>[d.id,d.data()]));
@@ -2605,7 +2605,7 @@ const Nube=window.Nube=(()=>{
         const o=Alm.sella(p),an=base[p],prev={r:an?.r||'',o:an?.o||{t:JSON.stringify(defaults(S.period)[p])}};cola.delete(p);base[p]={p,r,o:prev.o,prev};try{await pon(p,o,r,prev.r);apuntaBase(p,r,o,prev)}catch(e){cola.add(p);throw e}}
       fallo='';ultimo=Date.now();turno1(1000).catch(()=>{})}catch(e){console.warn('cuenta',e);fallo=e?.code==='quota_exceeded'?'Tu espacio de Claude está lleno':'Sin conexión con tu cuenta';reloj=setTimeout(empuja,15000)}
       empujando=null;Guardar.pinta();Pref.set('cola',[...cola]);if([...cola].some(p=>!reten.has(p))&&!fallo)reloj=setTimeout(empuja,600)})()}
-  // Turno: solo un aparato escribe a la vez
+  // Turno: solo un dispositivo escribe a la vez
   const yo='t'+uid();async function turno1(ms){for(let i=0;i<14;i++){let a;try{a=await col.doc('_turno').acquire({holder:yo,ttlMs:ms})}catch(e){if(!e?.code||/unavailable|revoked|exhausted/.test(e.code))throw e;return}if(a.acquired)return;await new Promise(r=>setTimeout(r,500+Math.random()*400))}}
   return{async abre(){activa=enClaude();if(!activa)return;const espera=new Promise(ok=>{parada=ok;setTimeout(ok,10000)});
       (async()=>{try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=db&&user&&await user.id();if(!id){fallo='No se puede usar tu cuenta aquí';parada();Guardar.pinta();return}
@@ -2673,7 +2673,7 @@ const Guardar=window.Guardar=(()=>{
     if(!Alm.hay)return sucio?['mal','SIN GUARDAR']:['ok',Pref.get('copiaEn')?'Guardado en archivo':'Sin cambios'];if(Alm.malo)return['mal','SIN GUARDAR'];if(Alm.pendiente)return['va','Escribiendo…'];if(dest?.t==='arch'&&sucio)return['va','Falta en el archivo'];return['ok','Guardado']}
   function pinta(){const e=$('#estado'),[c,t]=cual();e.dataset.e=c;const s=e.lastElementChild;if(s.textContent!==t)s.textContent=t;e.setAttribute('aria-label','Estado: '+t);const D=$('#bDes'),R=$('#bReh');D.disabled=!Alm.puedeD;R.disabled=!Alm.puedeR}
   function donde(){Alm.fija();const f=t=>t?new Date(t).toLocaleString('es-ES',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'nunca',l=(i,t,s,b)=>`<div class="fic" style="padding:0 11px"><div class="dat" style="border:0">${ic(i)}<div>${esc(t)}<small>${esc(s)}</small></div><span class="badge ${b[0]}">${b[1]}</span></div></div>`;
-    openModal({title:'Dónde está guardado',ok:'Cerrar',cancel:'',w:520,body:`<div class="lis" style="max-height:none">${Nube.activa?l('web','Tu cuenta de Claude',Nube.fallo||'Se guarda solo y lo ves en todos tus aparatos.',Nube.fallo?['bad','Falla']:Nube.pend||!Nube.lista?['warn','En ello']:['ok','Al día']):''}${l('copias','Este navegador',Alm.hay?'Se guarda solo mientras escribes.':'Aquí no se puede: el navegador no deja que un archivo abierto así guarde nada.',Alm.hay&&!Alm.malo?['ok','Al día']:['bad','No guarda'])}${l('guardar','Archivo',dest?.t==='arch'?(man?.name||dest.n)+' · última vez: '+f(Pref.get('copiaEn')):'Última copia: '+f(Pref.get('copiaEn')),!Pref.get('copiaEn')?['warn','Sin copia']:sucio?['warn','Faltan cambios']:['ok','Al día'])}</div><div class="row mt"><button type="button" class="btn sm pri" data-a="guardar">Guardar ahora</button><button type="button" class="btn sm" data-a="guardarcomo">Guardar como…</button><button type="button" class="btn sm" data-a="copias">Copias de seguridad</button></div>`})}
+    openModal({title:'Dónde está guardado',ok:'Cerrar',cancel:'',w:520,body:`<div class="lis" style="max-height:none">${Nube.activa?l('web','Tu cuenta de Claude',Nube.fallo||'Se guarda solo y lo ves en todos tus dispositivos.',Nube.fallo?['bad','Falla']:Nube.pend||!Nube.lista?['warn','En ello']:['ok','Al día']):''}${l('copias','Este navegador',Alm.hay?'Se guarda solo mientras escribes.':'Aquí no se puede: el navegador no deja que un archivo abierto así guarde nada.',Alm.hay&&!Alm.malo?['ok','Al día']:['bad','No guarda'])}${l('guardar','Archivo',dest?.t==='arch'?(man?.name||dest.n)+' · última vez: '+f(Pref.get('copiaEn')):'Última copia: '+f(Pref.get('copiaEn')),!Pref.get('copiaEn')?['warn','Sin copia']:sucio?['warn','Faltan cambios']:['ok','Al día'])}</div><div class="row mt"><button type="button" class="btn sm pri" data-a="guardar">Guardar ahora</button><button type="button" class="btn sm" data-a="guardarcomo">Guardar como…</button><button type="button" class="btn sm" data-a="copias">Copias de seguridad</button></div>`})}
   Alm.alCambiar(ps=>{sucio=true;Pref.set('sucio',true);Nube.apunta(ps)});
   addEventListener('beforeunload',e=>{Alm.fija();if(sucio&&(!Alm.hay||Alm.malo)&&!(Nube.activa&&!Nube.pend)||Nube.activa&&Nube.pend&&!Alm.hay){e.preventDefault();e.returnValue=''}});
   return{guardar,guardarComo,abrir,abreTexto,analiza,pon,copias,donde,pinta,descarga,selector,contenido,limpio,
@@ -3526,7 +3526,7 @@ function render(keep=true){
   document.querySelectorAll('.subtabs').forEach(s=>{const o=s.querySelector('.on');if(o&&s.scrollWidth>s.clientWidth)s.scrollLeft=o.offsetLeft-s.offsetLeft-30});
   const at=$('#mtabs .mtab.on');if(at&&innerWidth<=1000){const c=$('#mtabs');c.scrollLeft=at.offsetLeft-c.clientWidth/2+at.offsetWidth/2}
   Guardar.pinta()}
-/* Llegan cambios de otro aparato: se espera a que acabe de escribir */
+/* Llegan cambios de otro dispositivo: se espera a que acabe de escribir */
 let repT;function repinta(){clearTimeout(repT);const e=document.activeElement;if(e?.matches?.('#page input,#page textarea')&&Date.now()-ultTecla<2500){repT=setTimeout(repinta,1200);return}render()}
 let ultTecla=0;window.render=render;window.repinta=repinta;
 /* ===== lienzo.js ===== */
@@ -3772,14 +3772,14 @@ const AVF='En claude.ai el archivo sale con «.txt» al final. Quítaselo al nom
 A.csaca=el=>sacaC([elC(el.dataset.id)],nombreC(elC(el.dataset.id)),'vcf');
 async function sacaC(L0,n,f){const r=await Guardar.descarga(n,f,f==='vcf'?aVCF(L0):aCSV(L0),1);if(!r)return;if(f==='vcf'&&enClaude())avisa('Contactos sacados',AVF);else toast(`Guardado: «${r}»`)}
 A.csacatodo=async()=>{if(!await exige('contactos'))return;const v=listaC(),hay=v.length!==S.contactos.list.length;openModal({title:'Sacar contactos',ok:'Sacar',body:`${hay?`<label class="ck"><input type="radio" class="chk" name="cu" value="t" checked><span>Todos (${S.contactos.list.length})</span></label><label class="ck"><input type="radio" class="chk" name="cu" value="v"><span>Solo los que se ven en la lista (${v.length})</span></label>`:`<p>${pl(v.length,'contacto')}.</p>`}${L('Formato',`<select id="cf" class="inp">${opts([['vcf','Para el móvil o el Mac (.vcf)'],['csv','Tabla para Celdas o Excel (.csv)']],'vcf')}</select>`)}<p class="muted small">El archivo sale sin contraseña y lleva datos de otras personas: guárdalo en un sitio seguro.</p>`,onOk:d=>sacaC(d.querySelector('[name=cu]:checked')?.value==='v'?v:S.contactos.list,'Contactos',d.querySelector('#cf').value)})};
-A.sacaics=async()=>{if(!await exige('calendario'))return;const T=tiposVisibles();openModal({title:'Sacar eventos (.ics)',w:560,ok:'Sacar',body:`<p>Crea un archivo para el calendario de la tablet, del móvil o del Mac.</p><div class="row small" style="gap:4px 16px;margin-bottom:12px">${T.map(([k,n])=>`<label class="row" style="gap:7px;min-height:32px"><input type="checkbox" class="chk" value="${k}" ${['evento','cumple'].includes(k)?'checked':''}>${n}</label>`).join('')}</div>${L('Aviso',`<select id="ca" class="inp">${opts([['','Sin aviso'],['0','A la hora'],['10','10 minutos antes'],['60','1 hora antes'],['1440','El día antes']],'')}</select>`)}<p class="muted small"><b>Diario no puede avisarte si está cerrado.</b> Si quieres que suene un aviso, elígelo aquí y abre el archivo con el calendario de tu aparato: será él quien avise. Si luego cambias algo en Diario, tendrás que volver a sacarlo.</p>`,
+A.sacaics=async()=>{if(!await exige('calendario'))return;const T=tiposVisibles();openModal({title:'Sacar eventos (.ics)',w:560,ok:'Sacar',body:`<p>Crea un archivo para el calendario de la tablet, del móvil o del Mac.</p><div class="row small" style="gap:4px 16px;margin-bottom:12px">${T.map(([k,n])=>`<label class="row" style="gap:7px;min-height:32px"><input type="checkbox" class="chk" value="${k}" ${['evento','cumple'].includes(k)?'checked':''}>${n}</label>`).join('')}</div>${L('Aviso',`<select id="ca" class="inp">${opts([['','Sin aviso'],['0','A la hora'],['10','10 minutos antes'],['60','1 hora antes'],['1440','El día antes']],'')}</select>`)}<p class="muted small"><b>Diario no puede avisarte si está cerrado.</b> Si quieres que suene un aviso, elígelo aquí y abre el archivo con el calendario de tu dispositivo: será él quien avise. Si luego cambias algo en Diario, tendrás que volver a sacarlo.</p>`,
   onOk:async d=>{const t=Object.fromEntries([...d.querySelectorAll('.row.small input')].map(i=>[i.value,i.checked])),a=MONTHS[0].key+'-01',b=MONTHS[lastM()].key+'-'+pad(dim(MONTHS[lastM()])),r=aICS(t,d.querySelector('#ca').value,a,b);if(!r.n){mal('No hay nada que sacar con lo que has marcado.');return false}const n=await Guardar.descarga('Calendario de Diario','ics',r.t,1);if(!n)return false;toast(`${pl(r.n,'evento')} en «${n}»`)}})};
 A.traeics=()=>traer('fIcs','calendario');
 /* Elegir personas para un campo de texto (citas, regalos, viajes, invitados) */
 function pideContactos(L0,t,f,uno){if(!L0.length)return toast('No hay contactos para elegir.');L0=[...L0].sort((a,b)=>cmpEs(ordenC(a),ordenC(b)));const sel=new Set();openModal({title:t,ok:uno?'':'Añadir',body:`<input type="search" class="inp" id="pb" placeholder="Buscar" aria-label="Buscar" autocomplete="off"><div class="lis" id="pl" style="margin-top:9px"></div>`,listo:d=>{const i=d.querySelector('#pb'),l=d.querySelector('#pl'),p=()=>{const q=buscaC(i.value);l.innerHTML=L0.filter(q).slice(0,200).map(c=>`<button type="button" class="op" data-id="${esc(c.id)}" aria-pressed="${sel.has(c.id)}">${avatar(c)}<span>${esc(nombreC(c))}<small>${esc(c.tels[0]?.v||c.servicio||c.rel||'')}</small></span>${sel.has(c.id)?'✓':''}</button>`).join('')||'<p class="muted" style="padding:12px;margin:0">No hay nadie así.</p>'};p();i.oninput=p;l.onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const id=b.dataset.id;if(uno){closeModal();return f([L0.find(c=>c.id===id)])}sel.has(id)?sel.delete(id):sel.add(id);p()}},onOk:()=>{if(!sel.size){mal('Elige a alguien.');return false}f(L0.filter(c=>sel.has(c.id)))}})}
 A.eligeper=async el=>{const p=el.dataset.p,n=!!el.dataset.n;if(!await exige('contactos'))return;pideContactos(S.contactos.list,n?'Elegir personas':'Elegir una persona',L0=>{const t=L0.map(nombreC),ya=n?String(get(p)||'').split(',').map(x=>x.trim()).filter(Boolean):[];set(p,[...new Set([...ya,...t])].join(', '));Alm.fija();render()},!n)};
 /* ---------- ayuda ---------- */
-A.ayuda=()=>openModal({title:'Ayuda',w:620,ok:'Cerrar',cancel:'',body:`<h3>Atajos de teclado</h3><table class="tbl" style="margin-bottom:14px">${[['Alt+E · T · G · N · C','Evento, tarea, gasto, nota o contacto nuevos'],['Ctrl+K','Buscar en toda la agenda'],['Ctrl+Z · Ctrl+Y','Deshacer y rehacer'],['Ctrl+S · F12','Guardar y Guardar como'],['Ctrl+P','Imprimir o PDF']].map(([a,b])=>`<tr><td class="ro"><b>${esMac?a.replace(/Ctrl\+/g,'⌘').replace('Alt+','⌥'):a}</b></td><td class="ro">${b}</td></tr>`).join('')}</table><h3>Avisos</h3><p>Diario no puede avisarte cuando está cerrado: ningún programa que se abre en el navegador puede asegurarlo. Para que suene un aviso, usa <b>Archivo › Sacar eventos (.ics)</b> y ábrelo con el calendario de tu aparato.</p><h3>Dónde se guarda</h3><p>${enClaude()?'Aquí se guarda solo en tu cuenta de Claude, en un espacio que solo ves tú. Lo tienes en todos tus aparatos.':Alm.hay?'Aquí se guarda solo en este navegador. Con Guardar tienes además un archivo.':'<b>Al abrir el archivo así, el navegador no deja que la página guarde nada.</b> Pulsa Guardar antes de cerrar y elige «Diario con mis datos dentro». La próxima vez, abre ese archivo.'}</p><h3>Privacidad</h3><p style="margin:0">Los datos de tus contactos no se envían a ningún sitio. Solo si tocas una dirección se abre el mapa con ella.</p>`});
+A.ayuda=()=>openModal({title:'Ayuda',w:620,ok:'Cerrar',cancel:'',body:`<h3>Atajos de teclado</h3><table class="tbl" style="margin-bottom:14px">${[['Alt+E · T · G · N · C','Evento, tarea, gasto, nota o contacto nuevos'],['Ctrl+K','Buscar en toda la agenda'],['Ctrl+Z · Ctrl+Y','Deshacer y rehacer'],['Ctrl+S · F12','Guardar y Guardar como'],['Ctrl+P','Imprimir o PDF']].map(([a,b])=>`<tr><td class="ro"><b>${esMac?a.replace(/Ctrl\+/g,'⌘').replace('Alt+','⌥'):a}</b></td><td class="ro">${b}</td></tr>`).join('')}</table><h3>Avisos</h3><p>Diario no puede avisarte cuando está cerrado: ningún programa que se abre en el navegador puede asegurarlo. Para que suene un aviso, usa <b>Archivo › Sacar eventos (.ics)</b> y ábrelo con el calendario de tu dispositivo.</p><h3>Dónde se guarda</h3><p>${enClaude()?'Aquí se guarda solo en tu cuenta de Claude, en un espacio que solo ves tú. Lo tienes en todos tus dispositivos.':Alm.hay?'Aquí se guarda solo en este navegador. Con Guardar tienes además un archivo.':'<b>Al abrir el archivo así, el navegador no deja que la página guarde nada.</b> Pulsa Guardar antes de cerrar y elige «Diario con mis datos dentro». La próxima vez, abre ese archivo.'}</p><h3>Privacidad</h3><p style="margin:0">Los datos de tus contactos no se envían a ningún sitio. Solo si tocas una dirección se abre el mapa con ella.</p>`});
 A.acerca=()=>avisa('Diario '+VERSION,'La agenda de la familia de Pliego, Celdas, Láminas y Apuntes.\n\nLleva dentro jsPDF (licencia MIT), noble-ciphers y noble-hashes (licencia MIT) y la letra Carlito (licencia OFL).');
 /* ===== ejemplo.js ===== */
 // Datos de ejemplo, inventados.
@@ -3928,7 +3928,7 @@ globalThis.BureauPuente = (() => {
     actual: () => null,
     archivo() { Alm.fija(); return JSON.stringify(Alm.archivo()); },
     cuenta(j) { const q = JSON.parse(j), p = q.partes || q, n = v => Array.isArray(v) ? v.length : 0; if (typeof p.cal?.cifrado === 'string') return null; return { eventos: Object.values(p.cal?.events || {}).reduce((s, l) => s + n(l), 0), contactos: typeof p.contactos?.cifrado === 'string' ? null : n(p.contactos?.list), tareas: typeof p.inbox?.cifrado === 'string' ? null : n(p.inbox) + (p.projects || []).reduce((s, x) => s + n(x.steps), 0) }; },
-    // Junta una copia con lo de aquí, a partir de la última que tuvieron los dos aparatos. 'clave' si alguna de las dos lleva contraseña de Diario.
+    // Junta una copia con lo de aquí, a partir de la última que tuvieron los dos dispositivos. 'clave' si alguna de las dos lleva contraseña de Diario.
     async junta(j, bj, solo) {
       const d = Guardar.analiza(j), cl = x => x.cifra || Object.values(x.partes).some(v => isObj(v) && typeof v.cifrado === 'string'); if (d.cifra || Cif.conf || cl(d)) return JSON.stringify(d.partes) === JSON.stringify(Alm.archivo().partes) ? 'igual' : 'clave';
       Alm.fija(); if (JSON.stringify(d.partes) === JSON.stringify(Alm.archivo().partes)) return 'igual'; await Alm.Copias.pon(solo ? 'Antes de sustituir por una copia' : 'Antes de juntar una copia'); if (solo) { if (!await Guardar.pon(d)) return 'clave'; } else {
