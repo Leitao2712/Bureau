@@ -62,7 +62,7 @@ globalThis.Idi = (() => {
   let D = null; const nor = s => s.replace(/\s+/g, ' ').trim();
   // Un texto fijo puede llevar etiquetas y huecos (\uE000n\uE001). Se parte en trozos y se traduce cada uno; f(trozo) devuelve la traducción o null.
   const TAG = /<(?:!--[\s\S]*?--|[a-zA-Z\/](?:[^<>"']|"[^"]*"|'[^']*')*)>/g, ATR = /(\s(?:title|placeholder|aria-label|alt|label)=")([^"<>]+)(")/g, HUE = /\uE000(\d+)\uE001/g;
-  function trozo(s, f) { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s); if (!/\p{L}/u.test(m[2].replace(HUE, ''))) return s; const N = [], k = nor(m[2].replace(HUE, (_, n) => `{${N.push(n) - 1}}`)), t = f(k); return t == null ? s : m[1] + t.replace(/\{(\d)\}/g, (_, i) => `\uE000${N[i]}\uE001`) + m[3]; }
+  function trozo(s, f) { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s); if (!/\p{L}/u.test(m[2].replace(HUE, ''))) return s; const N = [], k = nor(m[2].replace(HUE, (_, n) => `{${N.push(n) - 1}}`)), t = f(k); return t == null ? s : m[1] + t.replace(/⏎/g, '\n').replace(/\{(\d)\}/g, (_, i) => `\uE000${N[i]}\uE001`) + m[3]; }
   function parte(s, f) {
     let r = '', i = 0; const c = /^[^<>]*"[^<>]*>/.exec(s); if (c) { r = c[0].replace(ATR, (_, a, b, d) => a + trozo(b, f) + d); i = c[0].length; }
     TAG.lastIndex = i; for (let m; (m = TAG.exec(s));) { r += trozo(s.slice(i, m.index), f) + m[0].replace(ATR, (_, a, b, d) => a + trozo(b, f) + d); i = m.index + m[0].length; }
@@ -71,6 +71,11 @@ globalThis.Idi = (() => {
   const de = k => D[k] ?? null, C = new Map(), W = new WeakMap(), junta = (S, V) => { let r = S[0]; for (let i = 0; i < V.length; i++) r += `${V[i]}` + S[i + 1]; return r; };
   const t = s => { if (!D) return s; let r = C.get(s); if (r === undefined) C.set(s, r = parte(s, de)); return r; };
   const m = (S, ...V) => { if (!D) return junta(S, V); let x = W.get(S); if (!x) { let s = S[0]; for (let i = 1; i < S.length; i++) s += `\uE000${i - 1}\uE001` + S[i]; const A = parte(s, de).split(HUE); x = { T: A.filter((_, i) => !(i % 2)), O: A.filter((_, i) => i % 2).map(Number) }; W.set(S, x); } return junta(x.T, x.O.map(i => V[i])); };
+  // Lo mismo para las plantillas, que tienen su propia lista: «Media» no es lo mismo en un botón que en unas notas
+  const deP = k => D['pl:' + k] ?? null, p = s => D ? parte(s, deP) : s, q = (S, ...V) => { if (!D) return junta(S, V); let s = S[0]; for (let i = 1; i < S.length; i++) s += `\uE000${i - 1}\uE001` + S[i]; return parte(s, deP).replace(HUE, (_, n) => `${V[n]}`); };
+  const marca = n => D?.['marca:' + n] || ''; // plantillas de Pliego, ya traducidas al montar
+  // Una frase entera de plantilla, tal cual o con sus números en huecos («Curso {0}-{1}»). Si no está, se queda igual.
+  const pt = s => { if (!D || typeof s !== 'string') return s; const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), k = m[2]; let r = D['pl:' + k]; if (r === undefined) { const N = []; const q = D['pl:' + k.replace(/\d+/g, x => `{${N.push(x) - 1}}`)]; r = q === undefined ? k : q.replace(/\{(\d+)\}/g, (_, i) => N[i]); } return m[1] + r + m[3]; };
   // El HTML fijo de la página, antes de que arranque el programa
   const dom = r => { if (!D) return; const w = document.createTreeWalker(r, 5), L = []; while (w.nextNode()) L.push(w.currentNode); for (const n of L) { if (n.nodeType === 3) { if (!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) n.data = trozo(n.data, de); } else for (const a of ['title', 'placeholder', 'aria-label', 'alt', 'label']) if (n.hasAttribute(a)) n.setAttribute(a, trozo(n.getAttribute(a), de)); } };
   // Valores que se guardan siempre en español (estados, frecuencias…) y solo se traducen al enseñarlos. «de» distingue los que se escriben igual en listas distintas.
@@ -79,7 +84,7 @@ globalThis.Idi = (() => {
   const rep = (n, f, dias, fin) => (n > 1 ? REP[l][1][f].replace('#', n) : REP[l][0][f]) + (dias ? ` (${dias})` : '') + (fin ? ` ${REP[l][2]} ${fin}` : '');
   const nueva = d => { D = d; if (d) try { document.documentElement.lang = l; } catch {} };
   return {
-    get l() { return l; }, LS, NOM: { es: 'Español', pt: 'Português', fr: 'Français', en: 'English' }, get on() { return !!D; }, get loc() { return D ? LOC[l] : 'es-ES'; }, get dp() { return D && l === 'fr' ? ' :' : ':'; }, t, m, dom, parte, v, pal, min, rep,
+    get l() { return l; }, LS, NOM: { es: 'Español', pt: 'Português', fr: 'Français', en: 'English' }, get on() { return !!D; }, get loc() { return D ? LOC[l] : 'es-ES'; }, get dp() { return D && l === 'fr' ? ' :' : ':'; }, t, m, p, q, pt, marca, dom, parte, v, pal, min, rep,
     es: s => globalThis.IDI_IGUAL?.[s] || s, // «Mobile», «Telemóvel»… → «Móvil»: para reconocer un nombre puesto por el programa en otro idioma
     carga(T, k) { nueva(Object.assign(Object.create(null), T.comun, T[k])); },
     // Los nombres con que nace una agenda (Trabajo, Proyecto 1…) pasan al idioma nuevo al cambiarlo, solo si siguen tal como los puso el programa en el idioma de antes. Lo demás no se toca.
@@ -1570,7 +1575,7 @@ var NobleCripto = (() => {
     aobject(value, label);
     if (ArrayBuffer.isView(value))
       throw new TypeError(`"${label}" expected object, got ArrayBuffer view`);
-    if (hasOwn(value, Idi.t("__proto__")))
+    if (hasOwn(value, "__proto__"))
       throw new TypeError(`"${label}.__proto__" is not allowed`);
   };
   function aexists2(instance, checkFinished = true) {
@@ -2889,7 +2894,7 @@ V.tareas=()=>{
   if(t.cur==='general'){
     const c={};Object.keys(STATUS).forEach(s=>c[s]=0);S.projects.forEach(p=>c[p.status]++);
     const pend=objs(S.inbox).filter(x=>!x.done);
-    b=Idi.m`<div class="grid g4">${Object.keys(STATUS).map(s=>`<div class="stat"><div class="k">${Idi.v(s)}</div><div class="v">${c[s]}</div><div class="s">${Idi.v(Idi.t('Proyectos')).toLowerCase()}</div></div>`).join('')}</div>
+    b=Idi.m`<div class="grid g4">${Object.keys(STATUS).map(s=>`<div class="stat"><div class="k">${Idi.v(s)}</div><div class="v">${c[s]}</div><div class="s">${Idi.v('Proyectos').toLowerCase()}</div></div>`).join('')}</div>
     <div class="card mt"><h3>Proyectos</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Proyecto</th><th>Estado</th><th>Fecha límite</th><th style="min-width:160px">Progreso</th></tr></thead><tbody>
      ${S.projects.map((p,i)=>`<tr class="clickrow" data-a="openproj" data-i="${i}"><td class="ro"><b>${esc(p.name||Idi.t('Sin nombre'))}</b>${p.goal?`<div class="small muted">${esc(p.goal.slice(0,90))}</div>`:''}</td><td class="ro"><span class="badge ${STATUS[p.status]}">${Idi.v(p.status)}</span></td><td class="ro">${fmtDate(p.deadline)||'<span class="muted">—</span>'}</td><td class="ro"><span data-calc="projProg" data-arg="projects.${i}"></span></td></tr>`).join('')}
     </tbody></table></div></div>
@@ -3359,7 +3364,7 @@ function unirCumples(){const P=parejas();if(!P.length)return toast(Idi.t('No que
 /* ---------- duplicados ---------- */
 const parK=(a,b)=>[a.id,b.id].sort().join('|');
 function duplicados(){const no=new Set(S.contactos.noDup||[]),ind=new Map(),out=new Map(),L0=S.contactos.list;
-  for(const c of L0){const ks=new Set();const n=nor(nombreC(c)).trim();if(n&&n!=='sin nombre'&&n!==nor(Idi.t(Idi.t('Sin nombre'))))ks.add('n'+n.split(/\s+/).sort().join(' '));for(const t of c.tels){const x=String(t.v||'').replace(/\D/g,'').slice(-9);if(x.length===9)ks.add('t'+x)}for(const m of c.mails)if(m.v)ks.add('m'+nor(m.v).trim());
+  for(const c of L0){const ks=new Set();const n=nor(nombreC(c)).trim();if(n&&n!=='sin nombre'&&n!==nor(Idi.t('Sin nombre')))ks.add('n'+n.split(/\s+/).sort().join(' '));for(const t of c.tels){const x=String(t.v||'').replace(/\D/g,'').slice(-9);if(x.length===9)ks.add('t'+x)}for(const m of c.mails)if(m.v)ks.add('m'+nor(m.v).trim());
     for(const k of ks){const g=ind.get(k)||[];for(const o of g.slice(0,8)){const q=parK(o,c);if(!no.has(q))out.set(q,[o,c,k[0]])}g.push(c);ind.set(k,g)}}return[...out.values()]}
 /* Une b en a sin perder nada: lo que no cabe en su campo pasa a las notas */
 function une(a,b){const extra=[];for(const[k,n]of[['nombre',Idi.t('Nombre')],['apellidos',Idi.t('Apellidos')],['apodo',Idi.t('Apodo')],['web',Idi.t('Web')],['empresa',Idi.t('Empresa')],['cargo',Idi.t('Cargo')],['servicio',Idi.t('Servicio')],['rel',Idi.t('Relación')]])if(b[k]){if(!a[k])a[k]=b[k];else if(nor(a[k])!==nor(b[k]))extra.push(`${n}: ${b[k]}`)}
