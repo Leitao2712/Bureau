@@ -1,10 +1,10 @@
 {
-"version": "1.1.0",
+"version": "1.2.0",
 "archivos": [
 [
 "index.html",
-147444,
-"6b7763ca14fd99b06af7ed268f3ddf48b9b25f33f2bc5c29100f395839dc654f"
+157079,
+"9a3e912cab30d04bc7864e71bf9f0670c2cc5069130127ce4d0a05ab44d1b942"
 ],
 [
 "apuntes.html",
@@ -18,8 +18,8 @@
 ],
 [
 "diario.html",
-1373770,
-"498d2904bba47e78190bd2998fc420f073f57647bb675e19082ad4cfc4b31357"
+1394212,
+"b632daa26e42c00660f73e5a758e2be5a3aaabb2aa69922564a49a8da25a6df0"
 ],
 [
 "folio.html",
@@ -80,6 +80,21 @@
 "icono.svg",
 1056,
 "7e76e8154c18d66956f02e7f63185b86f683103016356c29655e4536b3678bb6"
+],
+[
+"idioma-en.js",
+79116,
+"7aca57659aa0925dc0ee710b2f37fe53cbb14c85162eef4764d4e5504a009cb5"
+],
+[
+"idioma-fr.js",
+86892,
+"d21e0046358c9668765f30c665b5b8de26c420a7ac538927795bb6bedfeada45"
+],
+[
+"idioma-pt.js",
+82930,
+"b60c68e0e0721099007159fd5fbd45e53ff4369af446e3c9d38e5450017e3eb6"
 ],
 [
 "laminas.html",
