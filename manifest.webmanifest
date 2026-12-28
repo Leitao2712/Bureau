@@ -8,8 +8,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#141d47",
- "theme_color": "#2f3f8a",
+ "background_color": "#14171b",
+ "theme_color": "#23272d",
  "categories": [
   "productivity"
  ],
