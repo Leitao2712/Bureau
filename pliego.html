@@ -39880,7 +39880,7 @@ async function plantillas() {
       for (const i of orden) if (todo || String(q0.c) === String(i)) { const c = Plantillas.cats[i]; c.l.forEach((x, j) => { if (va(c.n + ' ' + x.t + ' ' + x.d)) h += cel(`k:${i}.${j}`, x.t, x.d, MI[`${i}.${j}`]); }); } $('#lPl').innerHTML = h || Idi.t('<p class="mut">No hay ninguna plantilla con esas palabras.</p>'); };
     p(); $('#bPl').oninput = e => { q0.t = e.target.value; p(); }; dlg.querySelector('.plc').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { q0.c = b.dataset.c; ls.set('plCat', q0.c); $('#bPl').value = q0.t = ''; p(); $('#lPl').scrollTop = 0; } }; }, { w: 1040 });
   if (!r) return; const id = r.slice(2);
-  if (r[0] === 'b') { if (await pregunta(Idi.t('¿Borrar la plantilla?'), Idi.t('No se puede deshacer.'), Idi.t('Borrar'))) { try { if (nube) await Nube.quita(id); else { ls.set('plantillas', (ls.get('plantillas') || []).filter(p => p.id !== id)); if (Local.db) await Local.quita(id); } } catch { return aviso(Idi.t('No se ha podido borrar'), Idi.t('Vuelve a intentarlo.')); } } return plantillas(); }
+  if (r[0] === 'b') { if (await pregunta(Idi.t('¿Borrar la plantilla?'), Idi.t('Se queda 30 días en la papelera de Bureau.'), Idi.t('Borrar'))) { try { if (nube) await Nube.quita(id); else { ls.set('plantillas', (ls.get('plantillas') || []).filter(p => p.id !== id)); if (Local.db) await Local.quita(id); } } catch { return aviso(Idi.t('No se ha podido borrar'), Idi.t('Vuelve a intentarlo.')); } } return plantillas(); }
   if (r[0] === 'v') return nuevo(); if (!await seguir()) return;
   try { const p = r[0] === 'k' ? Plantillas.da(id) : nube ? await Nube.lee(id) : await Local.lee(id) || mias.find(x => x.id === id), cfg = { ...BASE, ...p.cfg, ...(Idi.on && r[0] === 'k' ? { lang: Idi.l } : {}) }; delete cfg.dest; pon({ id: nuevoId(), titulo: p.titulo, cfg, html: p.html, lista: p.lista }); ed.focus(); if (p.cfg.comb) Cinta.va('Correspondencia'); } catch (e) { console.error(e); aviso(Idi.t('No se ha podido abrir'), Idi.t('Vuelve a intentarlo dentro de un momento.')); }
 }
@@ -39939,7 +39939,7 @@ async function misDocs() {
   const r = await ventana(Idi.m`<h2>Mis documentos</h2><p class="mut" style="font-size:13.5px">${nube ? Idi.t('Se guardan solos en tu cuenta de Claude y los tienes en todos tus dispositivos.') : Idi.t('Copias guardadas en este navegador. Para llevarlos a otro dispositivo, guárdalos como archivo.')}</p><div class="lis" style="max-height:52vh">${l.map((d, i) => Idi.m`${carpeta(d) !== (l[i - 1] ? carpeta(l[i - 1]) : '') ? `<h3 class="car">${esc(carpeta(d))}</h3>` : ''}<div class="doc"><button type="button" data-r="a:${esc(d.id)}">${esc(d.titulo)}<small>${cuando(d.fecha)}${d.id === doc.id ? Idi.t(' · abierto ahora') : ''}</small></button><button type="button" data-r="b:${esc(d.id)}" title="Borrar" aria-label="Borrar ${esc(d.titulo)}">${ic('basura')}</button></div>`).join('') || Idi.t('<p class="mut" style="padding:10px;margin:0">Todavía no hay ninguno. Se guardan solos en cuanto escribes.</p>')}</div><div class="fila"><button data-r="">Cerrar</button></div>`);
   if (!r) return; const id = r.slice(2), d = l.find(x => x.id === id);
   if (r[0] === 'a') { if (id === doc.id) return; if (sucio) return aviso(Idi.t('Tu documento actual no se ha guardado'), Idi.t('Guárdalo antes de abrir otro.')); try { estado(Idi.t('Abriendo…')); const t = nube ? await Nube.lee(id) : await Local.lee(id); if (!t) throw 0; pon({ ...t, mod: false }); ls.set('actual', foto()); ls.set('act', id); Local.traeMan(id); } catch (e) { console.error(e); estado(''); aviso(Idi.t('No se ha podido abrir'), Idi.t('Vuelve a intentarlo dentro de un momento.')); } return; }
-  if (await pregunta(Idi.m`¿Borrar «${d.titulo}»?`, Idi.t('No se puede deshacer.'), Idi.t('Borrar'))) { try { if (nube) await Nube.quita(id); if (Local.db) await Local.quita(id).catch(() => {}); if (id === doc.id) { sucio = false; ls.del('actual'); pon({ id: nuevoId(), titulo: Idi.t('Documento sin título'), cfg: BASE, html: '' }); } } catch { return aviso(Idi.t('No se ha podido borrar'), Idi.t('Vuelve a intentarlo.')); } } misDocs();
+  if (await pregunta(Idi.m`¿Borrar «${d.titulo}»?`, Idi.t('Se queda 30 días en la papelera de Bureau.'), Idi.t('Borrar'))) { try { if (nube) await Nube.quita(id); if (Local.db) await Local.quita(id).catch(() => {}); if (id === doc.id) { sucio = false; ls.del('actual'); pon({ id: nuevoId(), titulo: Idi.t('Documento sin título'), cfg: BASE, html: '' }); } } catch { return aviso(Idi.t('No se ha podido borrar'), Idi.t('Vuelve a intentarlo.')); } } misDocs();
 }
 $('#bGuardar').onclick = () => guardar();
 </script>
@@ -40711,6 +40711,15 @@ async function nuevaTabla() { const v = await forma(Idi.t('Nueva tabla'), [{ id:
 inicia();
 </script>
 <script>
+// Lo que se borra en este programa va antes a la papelera de Bureau. Se mira en el propio almacén: vale para cualquier botón que borre.
+{
+  const K = location.pathname.split('/').pop().replace('.html', ''), P = { pliego: { docs: 'dato' }, celdas: { l: 'dato', f: 'x' }, laminas: { l: 'dato', f: 'x' }, folio: { l: 'dato', f: 'x', m: 'mini' } }[K], S = IDBObjectStore.prototype, borra = S.delete, T = new WeakMap();
+  if (P && parent !== self && parent.BureauPapelera) S.delete = function (id) {
+    const t = this.transaction, q = P[this.name]; if (t.db.name !== K || !q || typeof id !== 'string' || id.startsWith('man:')) return borra.call(this, id);
+    let M = T.get(t); if (!M) { T.set(t, M = new Map()); t.addEventListener('complete', () => { for (const [i, d] of M) if (d.dato && (K === 'pliego' || d.x) && !(K === 'folio' && d.x.dest?.t === 'arch' && !d.x.pend)) parent.BureauPapelera.mete(K, { id: i, ...d }); }); } // un PDF que está en su archivo y no tiene cambios no se pierde: solo se quita de la lista
+    if (!M.has(id)) M.set(id, {}); this.get(id).onsuccess = e => { M.get(id)[q] = e.target.result; }; return borra.call(this, id);
+  };
+}
 // Lo único que Bureau sabe de Pliego por dentro.
 globalThis.BureauPuente = (() => {
   const espera = ms => new Promise(q => setTimeout(q, ms)), copia = async f => new File([await f.arrayBuffer()], f.name, { type: f.type });

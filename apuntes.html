@@ -2173,6 +2173,11 @@ globalThis.BureauPuente = (() => {
       const db = await new Promise((ok, no) => { const r = indexedDB.open('apuntes', 1); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); try { await new Promise((ok, no) => { const t = db.transaction(['m', 'o', 't', 'b', 'kv'], 'readwrite', { durability: 'strict' }); t.oncomplete = ok; t.onerror = t.onabort = () => no(t.error || new Error(Idi.t('No se ha podido escribir.'))); for (const [s, A] of [['m', M], ['o', O], ['t', T], ['b', B]]) { const o = t.objectStore(s); o.clear(); for (const [v, k] of A) o.put(v, k); } t.objectStore('kv').delete(IDBKeyRange.bound('v:', 'v:\uffff')); t.objectStore('kv').delete(IDBKeyRange.bound('man:', 'man:\uffff')); }); } finally { db.close(); }
       return { total: L.filter(f => f.t === 'p' && !f.fin).length };
     },
+    // Saca algo de Notas eliminadas, con el cuaderno y la sección donde estaba si también se habían eliminado.
+    async recupera(id) {
+      const f = Datos.da(id); if (!f || f.fin) return 'Esa nota ya no está.'; const M = [id]; for (let x = Datos.da(f.pa); x; x = Datos.da(x.pa)) if (!Datos.vive(x)) M.push(x.id); if (M.some(i => Datos.da(i).fin)) return Idi.t('El sitio donde estaba ya no existe.');
+      for (const i of M) Datos.pon(i, { borr: 0 }); const m = await this.guarda(); return m || (Datos.visible(Datos.da(id)) ? '' : Idi.t('El sitio donde estaba ya no existe.'));
+    },
     async abre(id) { if (Pag.id === id) return ''; if (!Datos.visible(Datos.da(id))) return Idi.t('Esa página ya no está.'); await Pag.abre(id); return ''; },
     async abreArchivo(f, man) {
       const m = await this.guarda(); if (m) return m; const b = await f.arrayBuffer(), g = new File([b], f.name, { type: f.type });
